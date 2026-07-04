@@ -1,0 +1,1026 @@
+[
+  {
+    "nombre": "CAJ Alto Biobío",
+    "region": "Biobío",
+    "comuna": "Alto Biobío",
+    "direccion": "Dependencias de Municipalidad de Alto Bio Bio.",
+    "horario": "Lunes: 09:00-14:00 y 15:00-18:00 | Martes: 09:00-14:00 y 15:00-18:00 | Miercoles: 09:00-14:00 y 15:00-18:00",
+    "contacto": "Fono: 971029053 | Correo: caltobiobio@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Ancud",
+    "region": "Los Lagos",
+    "comuna": "Ancud",
+    "direccion": "Aníbal Pinto Nº 313, Segundo Piso, Ancud",
+    "horario": "Lunes: 08:30-13:30 y 14:30-17:30 | Martes: 08:30-13:30 y 14:30-17:30 | Miercoles: 08:30-13:30 y 14:30-17:30 | Jueves: 08:30-13:30 y 14:30-17:30 | Viernes: 08:30-13:30 y 14:30-17:30",
+    "contacto": "Fono: (65) 2622124 / 974424983 | Correo: cancud@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Angol",
+    "region": "La Araucanía",
+    "comuna": "Angol",
+    "direccion": "Jarpa Nº 335 Angol",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:00 | Martes: 09:00-13:30 y 14:30-16:00 | Miercoles: 09:00-13:30 y 14:30-16:00 | Jueves: 09:00-13:30 y 14:30-16:00 | Viernes: 09:00-13:30 y 14:30-16:00",
+    "contacto": "Fono: (45) 2715028 / 965750387 | Correo: cangol@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Antuco",
+    "region": "Biobío",
+    "comuna": "Antuco",
+    "direccion": "Calle Calixto Padilla Nº155 Antuco",
+    "horario": "Miercoles: 09:30-13:30",
+    "contacto": "Fono: (43) 2633219 / 969195826 | Correo: cantuco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Arauco",
+    "region": "Biobío",
+    "comuna": "Arauco",
+    "direccion": "Caupolicán 271 Arauco",
+    "horario": "Lunes: 09:00-14:00 y 15:00-18:00 | Martes: 09:00-14:00 y 15:00-18:00 | Miercoles: 09:00-14:00 y 15:00-18:00 | Jueves: 09:00-14:00 y 15:00-18:00 | Viernes: 09:00-14:00 y 15:00-18:00",
+    "contacto": "Fono: (41) 2106234 / 971022095 | Correo: carauco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Puerto Aysén",
+    "region": "Aysén",
+    "comuna": "Aysén",
+    "direccion": "Carrera N° 1413, Puerto Aysen",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:30 | Martes: 09:00-13:30 y 14:30-16:30 | Miercoles: 09:00-13:30 y 14:30-16:30 | Jueves: 09:00-13:30 y 14:30-16:30 | Viernes: 09:00-13:30 y 14:30-15:30",
+    "contacto": "Fono: (67) 2336815 / 968980088 | Correo: caysen@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Bulnes",
+    "region": "Ñuble",
+    "comuna": "Bulnes",
+    "direccion": "Arturo Prat Nº 495 Bulnes",
+    "horario": "Lunes: 09:00-13:00 y 13:30-17:00",
+    "contacto": "Fono: (42) 2284448 / 981214631 | Correo: cbulnes@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Cabrero",
+    "region": "Biobío",
+    "comuna": "Cabrero",
+    "direccion": "Calle Rio Claro N° 249, Cabrero",
+    "horario": "Lunes: 09:00-13:30 | Martes: 09:00-13:30 | Miercoles: 09:00-13:30 | Jueves: 09:00-13:30 | Viernes: 09:00-13:30",
+    "contacto": "Fono: 971024724 | Correo: ccabrero@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Calbuco",
+    "region": "Los Lagos",
+    "comuna": "Calbuco",
+    "direccion": "Ernesto Riquelme Nº 28 Calbuco",
+    "horario": "Lunes: 09:00-13:30 y 14:30-17:30 | Martes: 09:00-13:30 y 14:30-17:30 | Miercoles: 09:00-13:30 y 14:30-17:30 | Jueves: 09:00-13:30 y 14:30-17:30 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (65) 2461010 / 974424421 | Correo: ccalbuco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Carahue",
+    "region": "La Araucanía",
+    "comuna": "Carahue",
+    "direccion": "Las Heras Nº 182 Carahue",
+    "horario": "Lunes: 09:00-13:30 y 14:00-16:30 | Martes: 09:00-13:30 y 14:00-17:00 | Miercoles: 09:00-13:30 | Jueves: 09:00-13:30 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (45) 2651982 / 953971527 | Correo: ccarahue@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Castro",
+    "region": "Los Lagos",
+    "comuna": "Castro",
+    "direccion": "San Martin Nº 612, Tercer Piso, Castro",
+    "horario": "Lunes: 09:00-13:00 y 14:30-16:30 | Martes: 09:00-13:00 y 14:30-16:30 | Miercoles: 09:00-13:00 y 14:30-16:30 | Jueves: 09:00-13:00 y 14:30-16:30 | Viernes: 09:00-13:00 y 14:30-16:30",
+    "contacto": "Fono:  (65)2638788 / 971098734 | Correo: ccastro@cajbiobio.cl"
+  },
+  {
+    "nombre": "Consultorio Jurídico Móvil Castro (atención en Chonchi)",
+    "region": "Los Lagos",
+    "comuna": "Castro",
+    "direccion": "San Martin Nº 612, Tercer Piso, Castro ( atención en Chonchi)",
+    "horario": "Miercoles: 08:30-13:30",
+    "contacto": "Fono: (65)2634431 / 9 71200022 Correo: movilcastro@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Cañete",
+    "region": "Biobío",
+    "comuna": "Cañete",
+    "direccion": "Esmeralda Nº 367. Cañete",
+    "horario": "Lunes: 09:00-13:30 y 14:30-18:00 | Martes: 09:00-13:30 y 14:30-18:00 | Miercoles: 09:00-13:30 y 14:30-18:00 | Jueves: 09:00-13:30 y 14:30-18:00 | Viernes: 09:00-13:30 y 14:30-18:00",
+    "contacto": "Fono: (41) 2613671 / 971023487 | Correo: ccanete@cajbiobio.cl"
+  },
+  {
+    "nombre": "Consultorio Jurídico Móvil Contulmo–Tirúa",
+    "region": "Biobío",
+    "comuna": "Cañete",
+    "direccion": "ESMERALDA N° 367",
+    "horario": "Lunes: 09:00-17:30 | Martes: 09:00-17:30 | Miercoles: 09:00-17:30 | Jueves: 09:00-17:30 | Viernes: 09:00-17:30",
+    "contacto": "Fono: +569 9885 8664 | Correo: movilcontulmotirua@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Chaitén",
+    "region": "Los Lagos",
+    "comuna": "Chaitén",
+    "direccion": "Independencia Esquina Diego Portales.",
+    "horario": "Lunes: 08:30-13:30 y 14:30-17:30 | Martes: 08:30-13:30 y 14:30-17:30 | Miercoles: 08:30-13:30 y 14:30-17:30 | Jueves: 08:30-13:30 y 14:30-17:30 | Viernes: 08:30-13:30 y 14:30-17:30",
+    "contacto": "Fono: (65) 2731604 / 940057703 | Correo: cchaiten@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Chiguayante",
+    "region": "Biobío",
+    "comuna": "Chiguayante",
+    "direccion": "Pedro Medina Nº 540. Chiguayante",
+    "horario": "Lunes: 09:00-13:30 y 15:00-17:30 | Martes: 09:00-13:30 y 15:00-17:30 | Miercoles: 09:00-13:30 y 15:00-17:30 | Jueves: 09:00-13:30 y 15:00-17:30 | Viernes: 09:00-13:30 y 15:00-17:30",
+    "contacto": "Fono: (41) 2354165 | Correo: cchiguayante@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Chile Chico",
+    "region": "Aysén",
+    "comuna": "Chile Chico",
+    "direccion": "Bernardo O'higgins esquina Balmaceda, Chile Chico",
+    "horario": "Lunes: 08:00-13:00 | Martes: 08:00-13:00 | Miercoles: 08:00-13:00 | Jueves: 08:00-13:00 | Viernes: 08:00-13:00",
+    "contacto": "Fono: (67) 2411089 / 958914689 | Correo: cchilechico@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Chillán Civil",
+    "region": "Ñuble",
+    "comuna": "Chillán",
+    "direccion": "Constitución Nº 492 4º piso, Chillán",
+    "horario": "Lunes: 09:00-13:00 y 14:00-17:30 | Martes: 09:00-13:00 y 14:00-17:30 | Miercoles: 09:00-13:00 y 14:00-17:30 | Jueves: 09:00-13:00 y 14:00-17:30 | Viernes: 09:00-13:00 y 14:00-17:30",
+    "contacto": "Fono: (42) 2222527 / (42) 2223268 / (42) 2292544 | Correo: cchillan@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Chillán Familia",
+    "region": "Ñuble",
+    "comuna": "Chillán",
+    "direccion": "Constitución Nº 492 4º piso, Chillán",
+    "horario": "Lunes a Viernes 9:00 a 13:00 y 14:00 a 17:30 hrs",
+    "contacto": "Fono: (42) 2222527 / (42) 2223268 / (42) 2292544 / 965957797 | Correo: cfamiliachillan@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Huépil",
+    "region": "Ñuble",
+    "comuna": "Chillán",
+    "direccion": "Independencia N° 362 interior (a un costado del municipio)",
+    "horario": "Lunes: 08:00-14:00 | Martes: 15:00-17:00 | Miercoles: 08:00-14:00 | Jueves: 15:00-17:00 | Viernes: 08:00-14:00 y 15:00-16:00",
+    "contacto": "Fono: 969192882 | Correo: ctucapel@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Chillán Viejo",
+    "region": "Ñuble",
+    "comuna": "Chillán Viejo",
+    "direccion": "Antonio Varas Nº 979 Chillán Viejo",
+    "horario": "Lunes a Viernes de 9:00 a 13:00 y 15:00 a 19:00 hrs.",
+    "contacto": "Fono: (42) 2269334 / 971007730 | Correo: cchillanviejo@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Cholchol",
+    "region": "La Araucanía",
+    "comuna": "Cholchol",
+    "direccion": "Vicuña Mackenna S/N, Municipalidad Cholchol",
+    "horario": "Martes: 09:00-13:00",
+    "contacto": "Fono: (45) 2734255 / 971030390 | Correo: ccholchol@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Puerto Cisnes",
+    "region": "Aysén",
+    "comuna": "Cisnes",
+    "direccion": "10 de julio N°157-B, Puerto Cisnes.",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:30 | Martes: 09:00-13:30 y 14:30-16:30 | Miercoles: 09:00-13:30 y 14:30-16:30 | Jueves: 09:00-13:30 y 14:30-16:30 | Viernes: 09:00-13:30 y 14:30-15:30",
+    "contacto": "Fono: 931892223 | Correo: cpuertocisnes@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Cobquecura",
+    "region": "Ñuble",
+    "comuna": "Cobquecura",
+    "direccion": "Independencia Nº300, Municipalidad Cobquecura",
+    "horario": "Lunes, Martes y Viernes 9:00 a 13:00 hrs Jueves de 9:00 a 13:00 y 15:00 a 18:00 hrs",
+    "contacto": "Fono: (44) 3579694 | Correo: ccobquecura@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Cochrane",
+    "region": "Aysén",
+    "comuna": "Cochrane",
+    "direccion": "Esmeralda N° 199, Cochrane",
+    "horario": "Lunes: 09:00-14:00 | Martes: 09:00-14:00 | Miercoles: 09:00-14:00 | Jueves: 09:00-14:00 | Viernes: 09:00-14:00",
+    "contacto": "Fono: (67) 2321256 / (9) 62054417 | Correo: ccochrane@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Coelemu",
+    "region": "Ñuble",
+    "comuna": "Coelemu",
+    "direccion": "Samuel Bambach 586, Coelemu",
+    "horario": "Lunes: 09:00-13:00 y 14:00-17:30 | Martes: 09:00-13:00 | Miercoles: 09:00-13:00 y 14:00-17:30 | Jueves: 10:00-13:00 | Viernes: 10:00-14:00",
+    "contacto": "Fono: 971026186 | Correo: ccoelemu@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Coihueco",
+    "region": "Ñuble",
+    "comuna": "Coihueco",
+    "direccion": "Luis Hermosilla N°1387",
+    "horario": "Martes de 9:00 a 13:30 y 14:00 a 17:30 hrs Jueves de 9:00 a 12:00 hrs",
+    "contacto": "Fono: (42) 2859004 anexo 273 | Correo: ccoihueco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Collipulli",
+    "region": "La Araucanía",
+    "comuna": "Collipulli",
+    "direccion": "O Carrol 707",
+    "horario": "Lunes: 10:30-13:30 y 14:00-17:30 | Martes: 09:00-13:30 y 14:00-17:00 | Miercoles: 09:00-13:30 | Jueves: 09:00-13:30 y 14:00-17:00 | Viernes: 10:30-13:30",
+    "contacto": "Fono: (45) 2812592 / 958105495 | Correo: ccollipulli@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Concepción Barrio Norte",
+    "region": "Biobío",
+    "comuna": "Concepción",
+    "direccion": "Manuel Gutiérrez Nº 1804",
+    "horario": "Lunes: 09:00-13:30 y 15:00-17:30 | Martes: 09:00-13:30 y 15:00-17:30 | Miercoles: 09:00-13:30 y 15:00-17:30 | Jueves: 09:00-13:30 y 15:00-17:30 | Viernes: 09:00-12:00",
+    "contacto": "Fono: (41) 2237987 / 981214748 | Correo: cbarrionorte@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Concepción Civil",
+    "region": "Biobío",
+    "comuna": "Concepción",
+    "direccion": "Freire Nº 867, Concepción",
+    "horario": "Lunes: 08:30-13:00 y 15:00-17:30 | Martes: 08:30-13:00 y 15:00-17:30 | Miercoles: 08:30-13:00 y 15:00-17:30 | Jueves: 08:30-13:00 y 15:00-17:30 | Viernes: 08:30-13:00 y 15:00-17:30",
+    "contacto": "Fono: (41) 2735955 - 2735956 - 2735957 | Correo: cconcepcion@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Concepción Familia",
+    "region": "Biobío",
+    "comuna": "Concepción",
+    "direccion": "Freire Nº 867, Concepción",
+    "horario": "Lunes: 09:00-13:00 y 15:00-17:30 | Martes: 09:00-13:00 y 15:00-17:30 | Miercoles: 09:00-13:00 y 15:00-17:30 | Jueves: 09:00-13:00 y 15:00-17:30 | Viernes: 09:00-13:00 y 15:00-17:30",
+    "contacto": "Fono: 41 2736570 / 41 2736586 / 981214541 | Correo: cfamiliaconcepcion@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Concepción Penal e Infraccional",
+    "region": "Biobío",
+    "comuna": "Concepción",
+    "direccion": "Freire Nº 867, Concepción",
+    "horario": "Lunes: 09:00-13:00 y 15:00-17:30 | Martes: 09:00-13:00 y 15:00-17:30 | Miercoles: 09:00-13:00 y 15:00-17:30 | Jueves: 09:00-13:00 y 15:00-17:30 | Viernes: 09:00-13:00 y 15:00-17:30",
+    "contacto": "Fono: 971028943 | Correo: penalinfraccional@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Coronel",
+    "region": "Biobío",
+    "comuna": "Coronel",
+    "direccion": "Remigio Castro Nº 221 Esquina Sotomayor. Coronel.",
+    "horario": "Lunes: 09:00-13:30 | Martes: 09:00-13:30 | Miercoles: 09:00-13:30 | Jueves: 09:00-13:30 y 14:30-17:30 | Viernes: 09:00-13:30",
+    "contacto": "Fono: (41) 2770958 / (41) 2714678 / 981214599 | Correo: ccoronel@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Corral",
+    "region": "Los Ríos",
+    "comuna": "Corral",
+    "direccion": "Ilustre Municipalidad de Corral, Esmeralda #145",
+    "horario": "Viernes: 09:00-14:00",
+    "contacto": "Correo: ccorral@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Coyhaique",
+    "region": "Aysén",
+    "comuna": "Coyhaique",
+    "direccion": "Arturo Prat Nº 202. Coyhaique.",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:30 | Martes: 09:00-13:30 y 14:30-16:30 | Miercoles: 09:00-13:30 y 14:30-16:30 | Jueves: 09:00-13:30 y 14:30-16:30 | Viernes: 09:00-13:30 y 14:30-16:30",
+    "contacto": "Fono: (67) 2214649 / 968980090 | Correo: ccoyhaique@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Cunco",
+    "region": "La Araucanía",
+    "comuna": "Cunco",
+    "direccion": "Pedro Aguirre Cerda Nº 600 Cunco",
+    "horario": "Lunes: 14:30-18:30 | Miercoles: 09:00-13:30 y 14:00-17:00 | Viernes: 08:30-13:30 y 14:00-17:00",
+    "contacto": "Fono: (45) 2573028 / 971045212 | Correo: ccunco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Curacautín",
+    "region": "La Araucanía",
+    "comuna": "Curacautín",
+    "direccion": "Yungay Nº 265 Oficina Nº7 Edificios Públicos Curacautín",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:00 | Martes: 09:00-13:30 y 14:30-16:00 | Miercoles: 09:00-13:30 y 14:30-16:00 | Jueves: 09:00-13:30 y 14:30-16:00 | Viernes: 09:00-13:30 y 14:30-16:00",
+    "contacto": "Fono: (45) 2881910 / 971045209 | Correo: ccuracautin@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Curanilahue",
+    "region": "Biobío",
+    "comuna": "Curanilahue",
+    "direccion": "Caupolicán 736 Locales c y d. Curanilahue",
+    "horario": "Lunes: 09:00-17:30 | Martes: 09:00-17:30 | Miercoles: 09:00-17:30 | Jueves: 09:00-17:30 | Viernes: 09:00-17:30",
+    "contacto": "Fono: (41) 2691269 / 971023623 | Correo: ccuranilahue@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Curarrehue",
+    "region": "La Araucanía",
+    "comuna": "Curarrehue",
+    "direccion": "Av. Ohiggins nro. 638 Curarrehue.",
+    "horario": "Martes: 09:00-13:30 y 14:00-16:30",
+    "contacto": "Fono: (45) 2573028 / 971042961 | Correo: ccurarrehue@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ El Carmen",
+    "region": "Ñuble",
+    "comuna": "El Carmen",
+    "direccion": "Balmaceda N°211, El Carmen",
+    "horario": "Lunes, Martes y Jueves de 9:00 a 13:00 hrs Miercoles de 9:00 a 13:00 y 14:00 a 18:00 hrs",
+    "contacto": "Fono: (42) 2270271 | Correo: celcarmen@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Ercilla",
+    "region": "La Araucanía",
+    "comuna": "Ercilla",
+    "direccion": "Ongolmo s/n, Ercilla",
+    "horario": "Miercoles: 14:30-17:30 | Viernes: 15:00-17:00",
+    "contacto": "Fono: (45) 2812592 / 958105495 | Correo: cercilla@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Florida",
+    "region": "Biobío",
+    "comuna": "Florida",
+    "direccion": "Ignacio Serrano N° 500. Florida",
+    "horario": "Miercoles: 09:00-13:00 y 14:00-17:30 | Jueves: 09:00-13:00 y 14:00-17:30 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (44) 3208126 / 998858626 | Correo: cflorida@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Freire",
+    "region": "La Araucanía",
+    "comuna": "Freire",
+    "direccion": "Camalez Nº 113 Municipalidad Freire",
+    "horario": "Lunes: 09:00-13:00 | Martes: 09:00-13:30 y 14:00-17:00 | Jueves: 09:00-13:30 y 14:00-17:00",
+    "contacto": "Fono: 971044137 | Correo: cfreire@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Fresia",
+    "region": "Los Lagos",
+    "comuna": "Fresia",
+    "direccion": "San Francisco Nº124 Edificio Consistorial Fresia",
+    "horario": "Lunes y Miercoles a Viernes 09:00 a 13:00. Martes 14:30 a 17:30 hrs.",
+    "contacto": "Fono: (65) 2441258 / 974424436 | Correo: cfresia@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Frutillar",
+    "region": "Los Lagos",
+    "comuna": "Frutillar",
+    "direccion": "Carlos Richter Nº 200, Ed. Brisas de Los Lagos, piso 2, Of. 24, Frutillar",
+    "horario": "Lunes: 09:00-13:30 | Martes: 09:00-13:30 | Miercoles: 09:00-13:30 | Jueves: 09:00-13:30 | Viernes: 09:00-13:30",
+    "contacto": "Fono: (65) 2422380 / 974424429 | Correo: cfrutillar@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Futaleufú",
+    "region": "Los Lagos",
+    "comuna": "Futaleufú",
+    "direccion": "Balmaceda N° 646",
+    "horario": "Lunes: 08:30-13:30 y 14:30-17:30 | Martes: 08:30-13:30 y 14:30-17:30 | Miercoles: 08:30-13:30 y 14:30-17:30 | Jueves: 08:30-13:30 y 14:30-17:30 | Viernes: 08:30-13:30 y 14:30-17:30",
+    "contacto": "Fono: (65) 2721202 / 940057703 | Correo: cfutaleufu@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Futrono",
+    "region": "Los Ríos",
+    "comuna": "Futrono",
+    "direccion": "Balmaceda 320, Interior. Futrono",
+    "horario": "Lunes: 09:00-13:00 y 14:00-17:00 | Martes: 09:00-13:00 y 14:00-17:00 | Miercoles: 09:00-13:00 y 14:00-17:00 | Jueves: 09:00-13:00 y 14:00-17:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (63) 2482671 / 971068206 | Correo: cfutrono@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Galvarino",
+    "region": "La Araucanía",
+    "comuna": "Galvarino",
+    "direccion": "Independencia Nº 90 Municipalidad Galvarino",
+    "horario": "Jueves: 09:30-14:00",
+    "contacto": "Fono: (45) 2513003 / 971041297 | Correo: cgalvarino@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Gorbea",
+    "region": "La Araucanía",
+    "comuna": "Gorbea",
+    "direccion": "Lord Cochrane Nº 402 Gorbea",
+    "horario": "Miercoles: 09:00-13:00",
+    "contacto": "Fono: (45) 2972091 / 971045267 | Correo: cgorbea@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Hualaihué",
+    "region": "Los Lagos",
+    "comuna": "Hualaihué",
+    "direccion": "Gabriela Mistral S/N, Hauilahue",
+    "horario": "Martes: 09:00-13:30 y 14:00-17:30 | Miercoles: 08:30-12:30",
+    "contacto": "Fono: 956378208 / (65) 2217436 | Correo: cptomontt@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Hualpén",
+    "region": "Biobío",
+    "comuna": "Hualpén",
+    "direccion": "Holanda Nº 1224 Hualpén",
+    "horario": "Lunes: 09:00-13:00 y 14:30-17:15 | Martes: 09:00-13:00 y 14:30-17:15 | Miercoles: 09:00-13:00 y 14:30-17:15 | Jueves: 09:00-13:00 y 14:30-17:15 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (41) 2410845 / 981214661 | Correo: chualpen@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Hualqui",
+    "region": "Biobío",
+    "comuna": "Hualqui",
+    "direccion": "Freire 448-A, Hualqui.",
+    "horario": "Martes: 09:00-13:00 | Miercoles: 09:00-17:30 | Viernes: 09:00-17:30",
+    "contacto": "Fono: (41) 2780209 / 981214717 | Correo: chualqui@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ La Unión",
+    "region": "Los Ríos",
+    "comuna": "La Unión",
+    "direccion": "Letelier S/N , Piso 2, Ed. Municipales La Unión",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:00 | Martes: 08:30-13:30 y 14:30-16:00 | Miercoles: 09:00-13:30 y 14:30-16:00 | Jueves: 08:30-13:30 y 14:30-16:00 | Viernes: 09:00-13:30 y 14:30-16:00",
+    "contacto": "Fono: (64) 2472266 / 952117549 | Correo: claunion@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Lago Ranco",
+    "region": "Los Ríos",
+    "comuna": "Lago Ranco",
+    "direccion": "Santiago Rosas 407, 1er piso, Lago Ranco",
+    "horario": "Lunes: 09:00-14:30 | Martes: 09:00-12:00 | Miercoles: 09:00-12:00 | Jueves: 09:00-12:00 | Viernes: 09:00-14:30",
+    "contacto": "Fono: 971067996 | Correo: clagoranco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Laja",
+    "region": "Biobío",
+    "comuna": "Laja",
+    "direccion": "O'Higgins 137, Laja",
+    "horario": "Lunes: 09:00-12:00 y 14:00-17:00 | Martes: 09:00-12:00 y 14:00-17:00 | Miercoles: 09:00-12:00 y 14:00-17:00 | Jueves: 09:00-12:00 | Viernes: 09:00-12:00 y 14:00-17:00",
+    "contacto": "Fono: (43) 2535167 / 971017315 | Correo: claja@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Lanco",
+    "region": "Los Ríos",
+    "comuna": "Lanco",
+    "direccion": "Yungay esquina Unión s/n. Lanco",
+    "horario": "Lunes: 09:00-13:00 | Martes: 09:00-13:00 | Miercoles: 09:00-13:00 | Jueves: 09:00-13:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: 63-2244679 | Correo: clanco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Lautaro",
+    "region": "La Araucanía",
+    "comuna": "Lautaro",
+    "direccion": "José Miguel Carrera Nº 680 Lautaro",
+    "horario": "Lunes: 09:00-13:30 y 14:00-17:00 | Martes: 09:00-13:30 y 14:00-17:00 | Miercoles: 09:00-13:30 y 14:00-17:00 | Jueves: 09:00-13:00 | Viernes: 09:00-14:00",
+    "contacto": "Fono: (45) 2531535 / 954737590 | Correo: clautaro@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Lebu",
+    "region": "Biobío",
+    "comuna": "Lebu",
+    "direccion": "Juan Antonio Ríos N.º 30, Lebu",
+    "horario": "Lunes: 09:00-14:00 y 15:00-18:00 | Martes: 09:00-14:00 y 15:00-18:00 | Miercoles: 09:00-14:00 y 15:00-18:00 | Jueves: 09:00-14:00 y 15:00-18:00 | Viernes: 09:00-14:00 y 15:00-18:00",
+    "contacto": "Fono: (41) 2512577, actualmente con problemas de servicio, preferir llamar a número celular / 995879216 | Correo: clebu@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Loncoche",
+    "region": "La Araucanía",
+    "comuna": "Loncoche",
+    "direccion": "Balmaceda 369 Loncoche",
+    "horario": "Lunes: 09:00-13:00 y 14:00-17:00 | Martes: 09:00-13:00 y 14:00-17:00 | Miercoles: 09:00-13:00 y 14:00-17:00 | Jueves: 09:00-13:00 y 14:00-17:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (45) 2472422 / 971043299 | Correo: cloncoche@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Lonquimay",
+    "region": "La Araucanía",
+    "comuna": "Lonquimay",
+    "direccion": "Ignacio Carrera Pinto 559",
+    "horario": "Viernes: 09:00-13:00",
+    "contacto": "Fono: (45) 2656080 / 971045209 | Correo: clonquimay@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Los Lagos",
+    "region": "Los Ríos",
+    "comuna": "Los Lagos",
+    "direccion": "San Martín Nº 01. Los Lagos",
+    "horario": "Lunes: 09:30-13:30 y 14:30-16:30 | Martes: 09:30-13:30 y 14:30-16:30 | Miercoles: 09:30-13:30 y 14:30-16:30 | Jueves: 09:30-13:30 y 14:30-16:30 | Viernes: 09:30-13:30 y 14:30-16:30",
+    "contacto": "Fono: (63) 2461919 | Correo: closlagos@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Los Muermos",
+    "region": "Los Lagos",
+    "comuna": "Los Muermos",
+    "direccion": "Bernardo Ohiggins S/N",
+    "horario": "Lunes a Viernes 09:00 a 13:00 hrs",
+    "contacto": "Fono: (65) 2211812 / 974424943 | Correo: closmuermos@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Los Sauces",
+    "region": "La Araucanía",
+    "comuna": "Los Sauces",
+    "direccion": "Ercilla Nº 275 Esquina Balmaceda Los Sauces",
+    "horario": "Lunes: 14:00-18:00 | Martes: 09:00-13:00 | Miercoles: 09:00-13:00 | Jueves: 09:00-13:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: 971042582 | Correo: clossauces@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Los Álamos",
+    "region": "Biobío",
+    "comuna": "Los Álamos",
+    "direccion": "Colón Nº 103",
+    "horario": "Lunes: 09:00-13:30 y 14:30-18:00 | Martes: 09:00-13:30 y 14:30-18:00 | Miercoles: 09:00-13:30 y 14:30-18:00 | Jueves: 09:00-13:30 y 14:30-18:00 | Viernes: 14:30-17:00",
+    "contacto": "Fono: (44) 2963522 / 971018586 | Correo: closalamos@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Los Ángeles Civil",
+    "region": "Biobío",
+    "comuna": "Los Ángeles",
+    "direccion": "Los Carreras Nº 395 - 399 (esquina Lynch) Los Ángeles",
+    "horario": "Lunes: 09:00-13:30 y 14:30-18:00 | Martes: 09:00-13:30 y 14:30-18:00 | Miercoles: 09:00-13:30 y 14:30-18:00 | Jueves: 09:00-13:30 y 14:30-18:00 | Viernes: 09:00-13:30 y 14:30-18:00",
+    "contacto": "Fono: (43) 2344417 / 969183594 | Correo: closangeles@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Los Ángeles Familia",
+    "region": "Biobío",
+    "comuna": "Los Ángeles",
+    "direccion": "Los Carreras Nº 395 - 399 (esquina Lynch) Los Ángeles",
+    "horario": "Lunes: 09:00-13:30 y 14:30-18:00 | Martes: 09:00-13:30 y 14:30-18:00 | Miercoles: 09:00-13:30 y 14:30-18:00 | Jueves: 09:00-13:30 y 14:30-18:00 | Viernes: 09:00-13:30 y 14:30-18:00",
+    "contacto": "Fono: (43)2630072 / (43)2630073 | Correo: cfamilialosangeles@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Lota",
+    "region": "Biobío",
+    "comuna": "Lota",
+    "direccion": "Pedro Aguirre Cerda Nº 170, Lota.",
+    "horario": "Lunes: 09:00-14:00 y 15:00-17:30 | Martes: 09:00-14:00 y 15:00-17:30 | Miercoles: 09:00-14:00 y 15:00-17:30 | Jueves: 09:00-14:00 y 15:00-17:30 | Viernes: 09:00-14:00 y 15:00-17:30",
+    "contacto": "Fono: (41) 2878684 / 958904940 | Correo: clota@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Lumaco",
+    "region": "La Araucanía",
+    "comuna": "Lumaco",
+    "direccion": "Prat Nº506 Municipalidad Lumaco",
+    "horario": "Jueves: 14:00-17:30",
+    "contacto": "Fono: (45) 2861084 / 958108320 | Correo: clumaco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ San José de la Mariquina",
+    "region": "Los Ríos",
+    "comuna": "Mariquina",
+    "direccion": "Calle Mariquina 56, Interior",
+    "horario": "Lunes: 09:00-13:30 y 14:00-16:00 | Martes: 09:00-13:30 y 14:00-16:00 | Miercoles: 09:00-13:30 y 14:00-16:00 | Jueves: 09:00-13:30 y 14:00-16:00 | Viernes: 09:00-13:30 y 14:00-16:00",
+    "contacto": "Fono: 971071698 | Correo: csjmariquina@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Maullín",
+    "region": "Los Lagos",
+    "comuna": "Maullín",
+    "direccion": "Almeyda 251, Maullín",
+    "horario": "Lunes a Jueves 09:00 a 13:00 y 14:30 a 16:30 Viernes 09:00 a 13:00 hrs.",
+    "contacto": "Fono: (65) 2451840 / 940185372 | Correo: cmaullin@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Melipeuco",
+    "region": "La Araucanía",
+    "comuna": "Melipeuco",
+    "direccion": "Pedro Aguirre Cerda Nº 140 Oficina 208 Municipalidad Melipeuco",
+    "horario": "Martes: 09:00-13:00",
+    "contacto": "Fono: (45) 2581001 / 971043615 | Correo: cmelipeuco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Mulchén",
+    "region": "Biobío",
+    "comuna": "Mulchén",
+    "direccion": "Villagran Nº 335, Mulchén",
+    "horario": "Lunes: 09:00-13:30 y 14:00-18:00 | Martes: 09:00-13:30 y 14:00-18:00 | Miercoles: 09:00-13:30 y 14:00-18:00 | Jueves: 09:00-13:30 y 14:00-18:00 | Viernes: 09:00-13:30 y 14:00-18:00",
+    "contacto": "Fono: 971024795 | Correo: cmulchen@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Máfil",
+    "region": "Los Ríos",
+    "comuna": "Máfil",
+    "direccion": "Libertador Bernardo O'Higgins S/N Municipalidad Mafil",
+    "horario": "Lunes: 14:00-18:00 | Martes: 09:00-13:00 | Miercoles: 09:00-13:00 | Jueves: 09:00-13:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (569) 79412516 | Correo: cmafil@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Nacimiento",
+    "region": "Biobío",
+    "comuna": "Nacimiento",
+    "direccion": "Freire Nº299",
+    "horario": "Lunes: 09:00-14:00 y 15:00-18:00 | Martes: 09:00-14:00 y 15:00-18:00 | Miercoles: 09:00-14:00 y 15:00-18:00 | Jueves: 09:00-14:00 y 15:00-18:00 | Viernes: 09:00-14:00 y 15:00-18:00",
+    "contacto": "Fono: (43) 2533504 / 973861429 | Correo: cnacimiento@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Negrete",
+    "region": "Biobío",
+    "comuna": "Negrete",
+    "direccion": "Ignacio Carrera Pinto S/N. Negrete.",
+    "horario": "Lunes: 13:30-17:30 | Martes: 13:30-17:30 | Miercoles: 13:30-17:30 | Jueves: 13:30-17:30 | Viernes: 09:30-13:30",
+    "contacto": "Fono: (43) 2551739 / 969188287 | Correo: cnegrete@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Ninhue",
+    "region": "Ñuble",
+    "comuna": "Ninhue",
+    "direccion": "N-48, Municipalidad Ninhue",
+    "horario": "Viernes de 15:00 a 18:00 hrs.",
+    "contacto": "Fono: (42) 2561467 / (42) 2561447 / 969182009 | Correo: cninhue@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Nueva Imperial",
+    "region": "La Araucanía",
+    "comuna": "Nueva Imperial",
+    "direccion": "Baquedano N° 580 Nueva Imperial",
+    "horario": "Lunes: 09:00-13:30 y 14:00-17:00 | Martes: 09:00-13:30 y 14:00-17:00 | Miercoles: 09:00-13:30 y 14:00-17:00 | Jueves: 09:00-13:30 y 14:00-17:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (45) 2611585 / 958994590 | Correo: cnvaimperial@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Osorno",
+    "region": "Los Lagos",
+    "comuna": "Osorno",
+    "direccion": "Av. Juan Mackenna N° 825, 5 piso, Oficina 502, Osorno",
+    "horario": "Lunes a Viernes 09:00 a 13:00 y 14:00 a 18:00 hrs.",
+    "contacto": "Fono: (64) 2202270 / (64) 2202152 / 956064449 | Correo: cosorno@cajbiobio.cl"
+  },
+  {
+    "nombre": "Consultorio Jurídico Móvil Osorno (atención en San Pablo)",
+    "region": "Los Lagos",
+    "comuna": "Osorno",
+    "direccion": "Av. Juan Mackenna N° 825, 5 piso, Oficina 502, Osorno ( atención en San Pablo)",
+    "horario": "Martes: 15:00-18:00",
+    "contacto": "Fono: (64) 2202152 (64) 2202270 / 974424988 | Correo: movosorno@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Padre las Casas",
+    "region": "La Araucanía",
+    "comuna": "Padre las Casas",
+    "direccion": "Pasaje Manuel Ladino Curiqueo, N° 1350",
+    "horario": "Lunes: 09:00-13:30 y 14:00-16:00 | Miercoles: 09:00-13:30 y 14:00-16:00 | Viernes: 09:00-12:30",
+    "contacto": "Fono: 9-71040685 | Correo: cpadrelascasas@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Paillaco",
+    "region": "Los Ríos",
+    "comuna": "Paillaco",
+    "direccion": "Calle 18 de Octubre S/N, sector estación, Paillaco.",
+    "horario": "Lunes: 09:00-14:30 | Martes: 09:00-14:00 y 14:30-16:30 | Miercoles: 09:00-14:00 y 14:30-16:30 | Jueves: 09:00-14:00 y 14:30-16:30 | Viernes: 09:00-14:00 y 14:30-16:30",
+    "contacto": "Fono: (63) 2422894 | Correo: cpaillaco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Palena",
+    "region": "Los Lagos",
+    "comuna": "Palena",
+    "direccion": "Luis Risopatron N° 695 interior",
+    "horario": "Viernes: 09:00-17:00",
+    "contacto": "Fono: (65) 2731604 / 940057703 | Correo: cpalena@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Panguipulli",
+    "region": "Los Ríos",
+    "comuna": "Panguipulli",
+    "direccion": "Carlos Acharan Arce Nº 296, Panguipulli.",
+    "horario": "Lunes: 09:00-13:00 y 14:30-18:00 | Martes: 09:00-13:00 | Miercoles: 09:00-13:00 y 14:30-18:00 | Jueves: 09:00-13:00 y 14:30-18:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: 971067949 | Correo: cpanguipulli@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Pemuco",
+    "region": "Ñuble",
+    "comuna": "Pemuco",
+    "direccion": "Claudio Carrasco Nº 596 (interior), Edif. Públicos Pemuco",
+    "horario": "Lunes, Martes, Jueves y Viernes de 9:00 a 12.00 hrs y Miercoles de 9:00 a 14.00 y 14:30 a 17:30 hrs",
+    "contacto": "Fono: (42) 2653018 / 971005521 | Correo: cpemuco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Penco",
+    "region": "Biobío",
+    "comuna": "Penco",
+    "direccion": "Las Heras Nº 516, Penco",
+    "horario": "Lunes: 08:30-13:00 y 15:00-17:30 | Martes: 08:30-13:00 y 15:00-17:30 | Miercoles: 08:30-13:00 y 15:00-17:30 | Jueves: 08:30-13:00 y 15:00-17:30 | Viernes: 08:30-13:00 y 15:00-17:30",
+    "contacto": "Fono: (41) 2452114 | Correo: cpenco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Perquenco",
+    "region": "La Araucanía",
+    "comuna": "Perquenco",
+    "direccion": "21 de Mayo 448 Perquenco",
+    "horario": "Miercoles: 09:00-13:00",
+    "contacto": "Fono: (45) 2531026 / 971041297 | Correo: cperquenco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Pinto",
+    "region": "Ñuble",
+    "comuna": "Pinto",
+    "direccion": "Manuel Balmaceda 160 D, Galería- El Huemul 2 Pinto",
+    "horario": "Lunes: 13:00-17:00 | Martes: 09:00-13:00 | Jueves: 09:00-13:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: 981214718 | Correo: cpinto@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Pitrufquén",
+    "region": "La Araucanía",
+    "comuna": "Pitrufquén",
+    "direccion": "Francisco Bilbao Nº 330, Interior Galeria Torres, Pitrufquén",
+    "horario": "Lunes: 09:00-13:00 y 15:00-17:30 | Martes: 09:00-13:00 y 15:00-17:30 | Miercoles: 09:00-13:00 y 15:00-17:30 | Jueves: 09:00-13:00 y 15:00-17:30 | Viernes: 09:00-12:00",
+    "contacto": "Fono: (45) 2392413 / 971040097 | Correo: cpitrufquen@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Portezuelo",
+    "region": "Ñuble",
+    "comuna": "Portezuelo",
+    "direccion": "Catedral 586",
+    "horario": "Lunes a Viernes, de 14:00 a 18:00 hrs.",
+    "contacto": "Fono: (42) 2571200 / (42) 2200857 / 969192840 | Correo: cportezuelo@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Pucón",
+    "region": "La Araucanía",
+    "comuna": "Pucón",
+    "direccion": "Avda. B. O'Higgins 774, Oficina 1210, piso 2° Centro comercial Los Álamos Pucón",
+    "horario": "Lunes: 09:00-13:30 y 14:00-17:00 | Martes: 09:00-13:30 y 14:00-17:00 | Miercoles: 09:00-13:30 y 14:00-17:00 | Jueves: 09:00-13:30 y 14:00-17:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (45) 2210981 / 979899516 | Correo: cpucon@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Puerto Montt Civil",
+    "region": "Los Lagos",
+    "comuna": "Puerto Montt",
+    "direccion": "Av. Presidente Ibañez N° 600 - Edificio Sector Justicia, Tercer Piso Centro",
+    "horario": "Lunes: 09:00-13:00 y 15:00-17:30 | Martes: 09:00-13:00 y 15:00-17:30 | Miercoles: 09:00-13:00 y 15:00-17:30 | Jueves: 09:00-13:00 y 15:00-17:30 | Viernes: 09:00-13:00 y 15:00-17:30",
+    "contacto": "Fono: (65) 2250497 / (65) 2267675 / 971099404 | Correo: cptomontt@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Puerto Montt Familia",
+    "region": "Los Lagos",
+    "comuna": "Puerto Montt",
+    "direccion": "Av. Presidente Ibañez N° 600 - Edificio Sector Justicia, Segundo Piso Norte",
+    "horario": "Lunes: 09:00-12:00 y 14:40-17:00 | Martes: 09:00-12:00 y 14:40-17:00 | Miercoles: 09:00-12:00 y 14:40-17:00 | Jueves: 09:00-12:00 y 14:40-17:00 | Viernes: 09:00-12:00 y 14:40-17:00",
+    "contacto": "Fono: (65) 2255011 / (65) 2266910 / 971093827 / 971092724 | Correo: cfamiliaptomontt@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Puerto Varas",
+    "region": "Los Lagos",
+    "comuna": "Puerto Varas",
+    "direccion": "Santa Rosa 560, Local 15 B Puerto Varas",
+    "horario": "Lunes a Viernes 09:00 a 13:00 y 14:00 a 16:30 hrs",
+    "contacto": "Fono: (65)2234728 / 971095678 | Correo: cpuertovaras@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Purranque",
+    "region": "Los Lagos",
+    "comuna": "Purranque",
+    "direccion": "Manuel Bulnes N° 210, Purranque",
+    "horario": "Martes y Jueves de 09:00 - 18:00",
+    "contacto": "Fono: (64) 2350180 / 971093981 Correo: cpurranque@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Purén",
+    "region": "La Araucanía",
+    "comuna": "Purén",
+    "direccion": "Calle Quiroga 310 Purén",
+    "horario": "Lunes: 09:00-13:00 | Martes: 09:00-13:00 | Miercoles: 09:00-13:30 y 14:00-17:00 | Jueves: 09:00-13:00",
+    "contacto": "Fono: (45) 2793914 / 971044739 | Correo: cpuren@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Quellón",
+    "region": "Los Lagos",
+    "comuna": "Quellón",
+    "direccion": "Avenida La Paz 470, Quellón",
+    "horario": "Lunes a Viernes 09:00 a 13:30 y 15:00 a 17:00 hrs.",
+    "contacto": "Fono: (65) 2682190 / 974424990 | Correo: cquellon@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Quilaco",
+    "region": "Biobío",
+    "comuna": "Quilaco",
+    "direccion": "Córdova Nº 46 Municipalidad de Quilaco",
+    "horario": "Miercoles: 10:00-14:00",
+    "contacto": "Fono: (43) 2589142 / 971026504 | Correo: cquilaco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Quilleco",
+    "region": "Biobío",
+    "comuna": "Quilleco",
+    "direccion": "Biblioteca Municipal, Calle Caupolicán S/n, Quilleco",
+    "horario": "Martes: 14:00-18:00 | Jueves: 14:00-17:30",
+    "contacto": "Fono: (43) 2633400 / 971022055 | Correo: cquilleco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Quillón",
+    "region": "Biobío",
+    "comuna": "Quillón",
+    "direccion": "El Roble nº 299, Municipalidad Quillón",
+    "horario": "Lunes y Miercoles de 14:00 a 18:00 hrs; Martes, Jueves y Viernes de 09:00 a 13:00 hrs",
+    "contacto": "Fono: 42-2207141 / 9 56882645 | Correo: cquillon@cajbiobio.cl"
+  },
+  {
+    "nombre": "Consultorio Jurídico Móvil Quinchao (atención en Dalcahue)",
+    "region": "Los Lagos",
+    "comuna": "Quinchao",
+    "direccion": "San Martin Nº 612, Tercer Piso, Castro ( atención en Dalcahue)",
+    "horario": "Jueves: 08:30-13:30",
+    "contacto": "Fono: (65) 2634431 / (65) 2638788 / 971093908 | Correo: cachao@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Quirihue",
+    "region": "Ñuble",
+    "comuna": "Quirihue",
+    "direccion": "Independencia Nº121 Quirihue",
+    "horario": "Lunes y Miercoles 9:00 a 13:00 y 14:00 a 17:00 hrs Martes y Jueves de 14:00 a 17:00 hrs Viernes de 9:00 a 14:00 hrs",
+    "contacto": "Fono: (42) 2531161 / 998858661 | Correo: cquirihue@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Ranquíl",
+    "region": "Ñuble",
+    "comuna": "Ranquíl",
+    "direccion": "Nicolás León Nº521 Municipalidad Ranquil",
+    "horario": "Martes de 10:00 a 13:00 Hrs.",
+    "contacto": "Fono: (42) 2218060 / 958895195 | Correo: cranquil@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Renaico",
+    "region": "La Araucanía",
+    "comuna": "Renaico",
+    "direccion": "Calle Progreso S/N Municipalidad Renaico",
+    "horario": "Martes: 13:30-17:30 | Jueves: 13:30-17:30",
+    "contacto": "Fono: (45) 2774014 / 971042956 | Correo: crenaico@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Río Bueno",
+    "region": "Los Ríos",
+    "comuna": "Río Bueno",
+    "direccion": "San Martín N° 1141, Río Bueno",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:00 | Martes: 09:00-13:30 y 14:30-16:00 | Miercoles: 09:00-13:30 y 14:30-16:00 | Jueves: 09:00-13:30 y 14:30-16:00 | Viernes: 09:00-13:30 y 14:30-16:00",
+    "contacto": "Fono: (64) 2341016 | Correo: criobueno@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Río Negro",
+    "region": "Los Lagos",
+    "comuna": "Río Negro",
+    "direccion": "Mac Iver Nº 143, lado escuela Andrew Jackson. Río Negro",
+    "horario": "Lunes, Miercoles y Viernes 09:00 a 13:00 y 14:00 a 18:00 hrs.",
+    "contacto": "Fono: (64) 2361707 / 971093981 | Correo: crionegro@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Puerto Saavedra",
+    "region": "La Araucanía",
+    "comuna": "Saavedra",
+    "direccion": "Calle Patricio Lynch esquina 21 de Mayo. Puerto Saavedra.",
+    "horario": "Lunes: 09:00-13:00 | Martes: 09:00-13:00 | Miercoles: 09:00-13:00 | Jueves: 09:00-13:00",
+    "contacto": "Fono: (45) 2655313 / 971044896 | Correo: cptosaavedra@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ San Carlos",
+    "region": "Ñuble",
+    "comuna": "San Carlos",
+    "direccion": "Maipú Nº 874. San Carlos",
+    "horario": "Lunes a Viernes de 9:00 a 14:00 y 15:00 a 17:00 hrs",
+    "contacto": "Fono: (42) 2415990 / 975889016 | Correo: csancarlos@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ San Ignacio",
+    "region": "Ñuble",
+    "comuna": "San Ignacio",
+    "direccion": "Ángel Custodio Hernández S/N, Esq. Los Carreras. Edificios Públicos San Ignacio",
+    "horario": "Lunes a Jueves de 9:00 a 13:00 hrs Martes de 14:00 a 18:00 hrs",
+    "contacto": "Fono: (42) 2230003 / 969189826 | Correo: csanignacio@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ San Nicolás",
+    "region": "Ñuble",
+    "comuna": "San Nicolás",
+    "direccion": "Esmeralda S/N esquina Balmaceda San Nicolás",
+    "horario": "Lunes, Miercoles, Jueves y Viernes de 9:00 a 13:00 hrs Martes de 14:00 a 18:00 hrs",
+    "contacto": "Fono: (42) 2561447 / 969197645 | Correo: csannicolas@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ San Pedro de la Paz",
+    "region": "Biobío",
+    "comuna": "San Pedro de la Paz",
+    "direccion": "Los Aromos N°1480, San Pedro de la Paz",
+    "horario": "Lunes: 09:00-13:00 y 15:00-17:30 | Martes: 09:00-13:00 y 15:00-17:30 | Miercoles: 09:00-13:00 y 15:00-17:30 | Jueves: 09:00-13:00 y 15:00-17:30 | Viernes: 09:00-13:00 y 15:00-17:30",
+    "contacto": "Fono: (44) 3067694 | Correo: csanpedrodelapaz@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Santa Bárbara",
+    "region": "Biobío",
+    "comuna": "Santa Bárbara",
+    "direccion": "Las Rosas Nº 160, Esquina Carreras, Santa Bárbara",
+    "horario": "Lunes: 09:00-13:30 y 15:00-17:00 | Martes: 09:00-13:30 y 15:00-17:00 | Viernes: 09:30-13:30 y 15:00-17:00",
+    "contacto": "Fono: 998858636 | Correo: csantabarbara@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Santa Juana",
+    "region": "Biobío",
+    "comuna": "Santa Juana",
+    "direccion": "Yungay S/N Edificios Públicos Santa Juana",
+    "horario": "Lunes: 09:00-14:00 y 15:00-17:30 | Martes: 09:00-14:00 y 15:00-17:30 | Miercoles: 09:00-11:15 | Jueves: 09:00-14:00 y 15:00-17:30",
+    "contacto": "Fono: 41-2779588 / 958890760 | Correo: csantajuana@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Talcahuano",
+    "region": "Biobío",
+    "comuna": "Talcahuano",
+    "direccion": "Anibal Pinto Nº 311. 2do Piso, Talcahuano",
+    "horario": "Lunes: 09:00-13:30 y 15:00-17:30 | Martes: 09:00-13:30 y 15:00-17:30 | Miercoles: 09:00-13:30 y 15:00-17:30 | Jueves: 09:00-13:30 y 15:00-17:30 | Viernes: 09:00-13:30 y 15:00-17:30",
+    "contacto": "Fono: Actualmente con problemas de servicio, preferir llamar a teléfono celular / 981214582 | Correo: ctalcahuano@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Talcahuano Familia",
+    "region": "Biobío",
+    "comuna": "Talcahuano",
+    "direccion": "Anibal Pinto Nº 311, 1er Piso. Talcahuano.",
+    "horario": "Lunes: 09:00-13:30 y 15:00-17:30 | Martes: 09:00-13:30 y 15:00-17:30 | Miercoles: 09:00-13:30 y 15:00-17:30 | Jueves: 09:00-13:30 y 15:00-17:30 | Viernes: 09:00-13:30 y 15:00-17:30",
+    "contacto": "Fono: Actualmente con problemas de servicio, preferir llamar a teléfono celular / 981214556 | Correo: familiatalcahuano@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Temuco Civil",
+    "region": "La Araucanía",
+    "comuna": "Temuco",
+    "direccion": "Claro Solar Nº 871, Subterraneo - Temuco",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:00 | Martes: 09:00-13:30 y 14:30-16:00 | Miercoles: 09:00-13:30 y 14:30-16:00 | Jueves: 09:00-13:30 y 14:30-16:00 | Viernes: 09:00-13:30",
+    "contacto": "Fono: (45) 2213175 / 994290091 | Correo: ctemuco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Temuco Familia",
+    "region": "La Araucanía",
+    "comuna": "Temuco",
+    "direccion": "San Martin Nº 856, Temuco",
+    "horario": "Lunes: 09:00-13:30 y 14:30-16:00 | Martes: 09:00-13:30 y 14:30-16:00 | Miercoles: 09:00-13:30 y 14:30-16:00 | Jueves: 09:00-13:30 y 14:30-16:00 | Viernes: 09:00-13:30",
+    "contacto": "Fono: 222270812 | Correo: familiatemuco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Teodoro Schmidt",
+    "region": "La Araucanía",
+    "comuna": "Teodoro Schmidt",
+    "direccion": "Manuel Balmaceda N° 410 Teodoro Schmidt",
+    "horario": "Miercoles: 09:00-13:00",
+    "contacto": "Fono: 971046166 | Correo: ctschmidt@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Toltén",
+    "region": "La Araucanía",
+    "comuna": "Toltén",
+    "direccion": "Alonso Del Pozo Nº 575 Toltén",
+    "horario": "Lunes: 09:00-13:00 | Martes: 09:00-13:00 | Miercoles: 09:00-13:00 | Jueves: 09:00-13:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (45) 2924516 / 971045855 | Correo: ctolten@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Tomé",
+    "region": "Biobío",
+    "comuna": "Tomé",
+    "direccion": "Nogueira Nº 1231 Tomé",
+    "horario": "Lunes: 09:00-13:00 y 15:00-17:30 | Martes: 09:00-13:00 y 15:00-17:30 | Miercoles: 09:00-13:00 y 15:00-17:30 | Jueves: 09:00-13:00 y 15:00-17:30 | Viernes: 09:00-13:00 y 15:00-17:30",
+    "contacto": "Fono: 979882554 | Correo: ctome@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Traiguén",
+    "region": "La Araucanía",
+    "comuna": "Traiguén",
+    "direccion": "Coronel Urrutia Nº 280 Traiguén",
+    "horario": "Lunes: 09:00-13:30 y 14:00-17:00 | Martes: 09:00-13:30 y 14:00-17:00 | Miercoles: 09:00-13:30 y 14:00-17:00 | Jueves: 09:00-13:30 | Viernes: 09:00-13:30 y 14:00-17:00",
+    "contacto": "Fono: (45) 2861084 / 958108320 | Correo: ctraiguen@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Treguaco",
+    "region": "Ñuble",
+    "comuna": "Treguaco",
+    "direccion": "Calle G. Orejola Nº460 Municipalidad Trehuaco",
+    "horario": "Lunes, de 14:00 a 17:30 hrs.",
+    "contacto": "Fono: (42) 2347615 / 969198963 | Correo: ctrehuaco@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Valdivia",
+    "region": "Los Ríos",
+    "comuna": "Valdivia",
+    "direccion": "Camilo Henriquez Nº 670 Valdivia",
+    "horario": "Lunes: 08:30-13:30 y 14:30-17:30 | Martes: 08:30-13:30 y 14:30-17:30 | Miercoles: 08:30-13:30 y 14:30-17:30 | Jueves: 08:30-13:30 y 14:30-17:30 | Viernes: 08:30-13:30 y 14:30-17:30",
+    "contacto": "Fono: (63) 2213341 | Correo: cvaldivia@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Victoria",
+    "region": "La Araucanía",
+    "comuna": "Victoria",
+    "direccion": "Baquedano Nº 510 Victoria",
+    "horario": "Lunes: 09:00-13:30 y 14:00-17:00 | Martes: 09:00-13:30 y 14:00-17:00 | Miercoles: 09:00-13:00 | Jueves: 09:00-13:30 y 14:00-17:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (45) 2844314 / 971045117 | Correo: cvictoria@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Vilcún",
+    "region": "La Araucanía",
+    "comuna": "Vilcún",
+    "direccion": "Calle Prat S/N°, Vilcún",
+    "horario": "Lunes: 09:00-13:00 | Martes: 09:00-13:00 | Miercoles: 09:00-13:00 | Jueves: 09:00-13:00 | Viernes: 09:00-13:00",
+    "contacto": "Fono: (45) 2918388 / 971043615 | Correo: cvilcun@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Villarrica",
+    "region": "La Araucanía",
+    "comuna": "Villarrica",
+    "direccion": "Pedro de Valdivia Nº 0320 Villarica",
+    "horario": "Lunes: 09:00-13:30 y 14:00-17:00 | Martes: 09:00-13:30 y 14:00-17:00 | Miercoles: 09:00-13:30 y 14:00-17:00 | Jueves: 09:00-13:30 y 14:00-17:00 | Viernes: 09:00-13:30 y 14:00-17:00",
+    "contacto": "Fono: 971043852 | Correo: cvillarrica@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Yumbel",
+    "region": "Biobío",
+    "comuna": "Yumbel",
+    "direccion": "O'Higgins Nº 898, 2°Piso, Edificios Públicos. Yumbel",
+    "horario": "Lunes: 09:00-14:00 y 15:00-18:00 | Martes: 09:00-14:00 y 15:00-18:00 | Miercoles: 09:00-14:00 y 15:00-18:00 | Jueves: 09:00-14:00 y 15:00-18:00 | Viernes: 09:00-14:00 y 15:00-18:00",
+    "contacto": "Fono: (44) 3027551 / 981214557 | Correo: cyumbel@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ Yungay",
+    "region": "Ñuble",
+    "comuna": "Yungay",
+    "direccion": "Prat Nº 357 2° Piso",
+    "horario": "Lunes a Viernes 9:00 a 14:00 y 15:00 a 18:00 hrs",
+    "contacto": "Fono: 998858709 | Correo: cyungay@cajbiobio.cl"
+  },
+  {
+    "nombre": "CAJ San Gregorio de Ñiquén",
+    "region": "Ñuble",
+    "comuna": "Ñiquén",
+    "direccion": "Estado Nº 188 esq. Ernesto Zuñiga Ñiquen",
+    "horario": "Martes a Viernes, de 9:00 a 13:00 hrs, y Miercoles horario extendido (14:00 a 18:00 hrs)",
+    "contacto": "Fono: 969193552 | Correo: csangregorio@cajbiobio.cl"
+  }
+]
