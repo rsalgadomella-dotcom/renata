@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id         String      @id @default(cuid())
+  rut        String      @unique
+  nombre     String
+  rol        Rol
+  postulante Postulante?
+  createdAt  DateTime    @default(now())
+}
+
+enum Rol {
+  POSTULANTE
+  ENCARGADO
+}
+
+model Postulante {
+  id                 String        @id @default(cuid())
+  usuario            Usuario       @relation(fields: [usuarioId], references: [id])
+  usuarioId          String        @unique
+  apellido           String
+  fechaNacimiento    DateTime
+  domicilio          String
+  comuna             String
+  telefono           String
+  email              String
+  universidad        String
+  sede               String
+  situacionAcademica String
+  anioEgreso         Int?
+  postulaciones      Postulacion[]
+}
+
+model Consultorio {
+  id        String            @id @default(cuid())
+  nombre    String
+  region    String
+  comuna    String
+  direccion String
+  horario   String
+  contacto  String
+  cupos     CupoConsultorio[]
+}
+
+model CupoConsultorio {
+  id            String        @id @default(cuid())
+  consultorio   Consultorio   @relation(fields: [consultorioId], references: [id])
+  consultorioId String
+  fecha         DateTime
+  cuposTotales  Int
+  cuposOcupados Int           @default(0)
+  postulaciones Postulacion[]
+
+  @@unique([consultorioId, fecha])
+}
+
+model Postulacion {
+  id            String            @id @default(cuid())
+  folio         String            @unique
+  postulante    Postulante        @relation(fields: [postulanteId], references: [id])
+  postulanteId  String
+  cupo          CupoConsultorio   @relation(fields: [cupoId], references: [id])
+  cupoId        String
+  estado        EstadoPostulacion @default(PENDIENTE)
+  enListaEspera Boolean           @default(false)
+  posicionEspera Int?
+  motivoRechazo String?
+  documentos    Documento[]
+  createdAt     DateTime          @default(now())
+  decididoAt    DateTime?
+  inicioFecha   DateTime?
+  inicioHora    String?
+  inicioLugar   String?
+}
+
+enum EstadoPostulacion {
+  PENDIENTE
+  ACEPTADO
+  RECHAZADO
+}
+
+model Documento {
+  id            String      @id @default(cuid())
+  postulacion   Postulacion @relation(fields: [postulacionId], references: [id])
+  postulacionId String
+  tipo          String
+  urlArchivo    String
+  verificado    Boolean
+  mensaje       String
+}

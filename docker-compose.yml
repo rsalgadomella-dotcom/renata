@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: caj
+      POSTGRES_PASSWORD: caj
+      POSTGRES_DB: caj_biobio
+    ports:
+      - '5432:5432'
+    volumes:
+      - caj_pg_data:/var/lib/postgresql/data
+volumes:
+  caj_pg_data:
