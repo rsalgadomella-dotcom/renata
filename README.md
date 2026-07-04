@@ -34,3 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Notes
+
+This project uses `"type": "module"` in `package.json`, which configures Node.js to parse all `.js` files as ESM. Additionally, `jsdom` is pinned to `^26.1.0` (rather than the latest version) because jsdom 27.x's dependency chain (`@asamuzakjp/css-color` → `@csstools/css-calc`) has an ESM/CJS `ERR_REQUIRE_ESM` error when required from Vitest's config loader. Do not bump jsdom past 26.x without first re-verifying that `npm test` still passes.
