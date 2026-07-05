@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db/prisma'
 import { Prisma } from '@prisma/client'
-import { generarFolio, DoublePostulationError } from './applicationService'
+import { generarFolio, DoublePostulationError, type DocumentoInput } from './applicationService'
 import type { Consultorio, CupoConsultorio } from '@prisma/client'
 
 export async function listarPorRegion(region: string): Promise<Consultorio[]> {
@@ -32,7 +32,11 @@ export async function verificarDisponibilidad(
   return { disponible: cuposLibres > 0, cuposLibres: Math.max(cuposLibres, 0) }
 }
 
-export async function unirseAListaEspera(cupoId: string, postulanteId?: string): Promise<{ posicion: number }> {
+export async function unirseAListaEspera(
+  cupoId: string,
+  postulanteId?: string,
+  documentos?: DocumentoInput[]
+): Promise<{ posicion: number }> {
   return prisma.$transaction(
     async (tx) => {
       if (postulanteId) {
@@ -58,6 +62,7 @@ export async function unirseAListaEspera(cupoId: string, postulanteId?: string):
             cupoId,
             enListaEspera: true,
             posicionEspera: posicion,
+            ...(documentos ? { documentos: { create: documentos } } : {}),
           },
         })
       }

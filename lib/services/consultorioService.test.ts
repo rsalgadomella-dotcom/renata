@@ -130,6 +130,20 @@ describe('consultorioService', () => {
     expect(segundo.posicion).toBe(2)
   })
 
+  it('guarda los documentos al unirse a la lista de espera', async () => {
+    const consultorio = await prisma.consultorio.create({
+      data: { nombre: 'CAJ Espera', region: 'Biobío', comuna: 'Concepción', direccion: 'x', horario: 'x', contacto: 'x' },
+    })
+    consultorioIdsCreados.push(consultorio.id)
+    const cupo = await obtenerOCrearCupo(consultorio.id, new Date('2026-09-10'), 0)
+    await unirseAListaEspera(cupo.id, testPostulanteId, [
+      { tipo: 'CEDULA', nombreArchivo: 'c.pdf', tipoMime: 'application/pdf', tamanioBytes: 2, contenido: new Uint8Array([9, 9]), verificado: true, mensaje: 'ok' },
+    ])
+    const doc = await prisma.documento.findFirstOrThrow({ where: { postulacion: { cupoId: cupo.id } } })
+    expect(doc.tipo).toBe('CEDULA')
+    expect(doc.tamanioBytes).toBe(2)
+  })
+
   it('rejects joining a waitlist when the postulante already has an active postulación on a different cupo', async () => {
     // Consultorio/cupo #1: this is where the postulante gets a real, immediate (disponible) postulación.
     const consultorioConCupo = await prisma.consultorio.create({
