@@ -2,7 +2,7 @@ import { prisma } from '@/lib/db/prisma'
 import type { SessionPayload } from '@/lib/session'
 
 export type ResultadoDescarga =
-  | { ok: true; documento: { contenido: Uint8Array; tipoMime: string; nombreArchivo: string } }
+  | { ok: true; documento: { contenido: Uint8Array<ArrayBuffer>; tipoMime: string; nombreArchivo: string } }
   | { ok: false; status: 403 | 404 }
 
 export async function obtenerDocumentoAutorizado(

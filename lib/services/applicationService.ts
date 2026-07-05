@@ -29,7 +29,7 @@ export type DocumentoInput = {
   nombreArchivo: string
   tipoMime: string
   tamanioBytes: number
-  contenido: Uint8Array
+  contenido: Uint8Array<ArrayBuffer>
   verificado: boolean
   mensaje: string
 }
