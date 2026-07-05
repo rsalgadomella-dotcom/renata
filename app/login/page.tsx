@@ -9,18 +9,19 @@ export default function LoginPage() {
   const [nombre, setNombre] = useState('')
   const [error, setError] = useState<string | null>(null)
 
-  async function ingresar(rol: 'POSTULANTE' | 'ENCARGADO') {
+  async function ingresar() {
     setError(null)
     const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ rut, nombre, rol }),
+      body: JSON.stringify({ rut, nombre }),
     })
     if (!res.ok) {
       setError('No se pudo ingresar. Verifica tu RUT y nombre.')
       return
     }
-    router.push(rol === 'POSTULANTE' ? '/postulacion' : '/encargado')
+    const data = await res.json()
+    router.push(data.usuario.rol === 'ENCARGADO' ? '/encargado' : '/postulacion')
   }
 
   return (
@@ -42,26 +43,19 @@ export default function LoginPage() {
           id="nombre"
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
-          className="w-full border rounded px-3 py-2 mb-6"
+          className="w-full border rounded px-3 py-2 mb-2"
           placeholder="Ana Soto"
         />
+        <p className="text-xs text-gray-500 mb-6">Tu nombre se usa solo si es tu primer ingreso.</p>
 
         {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
 
-        <div className="flex gap-3">
-          <button
-            onClick={() => ingresar('POSTULANTE')}
-            className="flex-1 bg-caj-blue text-white rounded py-2 font-sans"
-          >
-            Postulante
-          </button>
-          <button
-            onClick={() => ingresar('ENCARGADO')}
-            className="flex-1 bg-caj-gold text-caj-navy rounded py-2 font-sans"
-          >
-            Encargado
-          </button>
-        </div>
+        <button
+          onClick={ingresar}
+          className="w-full bg-caj-blue text-white rounded py-2 font-sans"
+        >
+          Ingresar
+        </button>
       </div>
     </main>
   )
