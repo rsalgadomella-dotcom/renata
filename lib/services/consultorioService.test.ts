@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { prisma } from '@/lib/db/prisma'
 import {
   listarPorRegion,
@@ -9,12 +9,12 @@ import {
 
 describe('consultorioService', () => {
   let testPostulanteId: string
+  const consultorioIdsCreados: string[] = []
 
   beforeEach(async () => {
     await prisma.documento.deleteMany()
     await prisma.postulacion.deleteMany()
     await prisma.cupoConsultorio.deleteMany()
-    await prisma.consultorio.deleteMany()
     await prisma.postulante.deleteMany()
     await prisma.usuario.deleteMany()
 
@@ -38,22 +38,41 @@ describe('consultorioService', () => {
     testPostulanteId = postulante.id
   })
 
+  afterEach(async () => {
+    if (consultorioIdsCreados.length > 0) {
+      const cupoIds = (
+        await prisma.cupoConsultorio.findMany({
+          where: { consultorioId: { in: consultorioIdsCreados } },
+          select: { id: true },
+        })
+      ).map((c) => c.id)
+      await prisma.documento.deleteMany({ where: { postulacion: { cupoId: { in: cupoIds } } } })
+      await prisma.postulacion.deleteMany({ where: { cupoId: { in: cupoIds } } })
+      await prisma.cupoConsultorio.deleteMany({ where: { consultorioId: { in: consultorioIdsCreados } } })
+      await prisma.consultorio.deleteMany({ where: { id: { in: consultorioIdsCreados } } })
+      consultorioIdsCreados.length = 0
+    }
+  })
+
   it('lists only consultorios in the given region', async () => {
-    await prisma.consultorio.create({
+    const concepcion = await prisma.consultorio.create({
       data: { nombre: 'CAJ Concepción', region: 'Biobío', comuna: 'Concepción', direccion: 'x', horario: 'x', contacto: 'x' },
     })
-    await prisma.consultorio.create({
+    const temuco = await prisma.consultorio.create({
       data: { nombre: 'CAJ Temuco', region: 'La Araucanía', comuna: 'Temuco', direccion: 'x', horario: 'x', contacto: 'x' },
     })
+    consultorioIdsCreados.push(concepcion.id, temuco.id)
     const results = await listarPorRegion('Biobío')
-    expect(results).toHaveLength(1)
-    expect(results[0].nombre).toBe('CAJ Concepción')
+    const resultado = results.find((r) => r.id === concepcion.id)
+    expect(resultado?.nombre).toBe('CAJ Concepción')
+    expect(results.some((r) => r.id === temuco.id)).toBe(false)
   })
 
   it('reports availability when cupos remain', async () => {
     const consultorio = await prisma.consultorio.create({
       data: { nombre: 'CAJ Test', region: 'Biobío', comuna: 'Concepción', direccion: 'x', horario: 'x', contacto: 'x' },
     })
+    consultorioIdsCreados.push(consultorio.id)
     const cupo = await obtenerOCrearCupo(consultorio.id, new Date('2026-09-01'), 2)
     const disponibilidad = await verificarDisponibilidad(cupo.id)
     expect(disponibilidad).toEqual({ disponible: true, cuposLibres: 2 })
@@ -63,6 +82,7 @@ describe('consultorioService', () => {
     const consultorio = await prisma.consultorio.create({
       data: { nombre: 'CAJ Test', region: 'Biobío', comuna: 'Concepción', direccion: 'x', horario: 'x', contacto: 'x' },
     })
+    consultorioIdsCreados.push(consultorio.id)
     const cupo = await obtenerOCrearCupo(consultorio.id, new Date('2026-09-01'), 0)
     const disponibilidad = await verificarDisponibilidad(cupo.id)
     expect(disponibilidad).toEqual({ disponible: false, cuposLibres: 0 })

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { prisma } from '@/lib/db/prisma'
 import {
   generarFolio,
@@ -6,6 +6,8 @@ import {
   obtenerPorFolio,
   DoublePostulationError,
 } from './applicationService'
+
+const consultorioIdsCreados: string[] = []
 
 async function seedPostulanteConCupo() {
   const usuario = await prisma.usuario.create({
@@ -36,6 +38,7 @@ async function seedPostulanteConCupo() {
       contacto: 'test@cajbiobio.cl',
     },
   })
+  consultorioIdsCreados.push(consultorio.id)
   const cupo = await prisma.cupoConsultorio.create({
     data: { consultorioId: consultorio.id, fecha: new Date('2026-08-01'), cuposTotales: 1 },
   })
@@ -47,9 +50,24 @@ describe('applicationService', () => {
     await prisma.documento.deleteMany()
     await prisma.postulacion.deleteMany()
     await prisma.cupoConsultorio.deleteMany()
-    await prisma.consultorio.deleteMany()
     await prisma.postulante.deleteMany()
     await prisma.usuario.deleteMany()
+  })
+
+  afterEach(async () => {
+    if (consultorioIdsCreados.length > 0) {
+      const cupoIds = (
+        await prisma.cupoConsultorio.findMany({
+          where: { consultorioId: { in: consultorioIdsCreados } },
+          select: { id: true },
+        })
+      ).map((c) => c.id)
+      await prisma.documento.deleteMany({ where: { postulacion: { cupoId: { in: cupoIds } } } })
+      await prisma.postulacion.deleteMany({ where: { cupoId: { in: cupoIds } } })
+      await prisma.cupoConsultorio.deleteMany({ where: { consultorioId: { in: consultorioIdsCreados } } })
+      await prisma.consultorio.deleteMany({ where: { id: { in: consultorioIdsCreados } } })
+      consultorioIdsCreados.length = 0
+    }
   })
 
   it('generates a folio matching CAJB-YYYY-XXXXXX', () => {
