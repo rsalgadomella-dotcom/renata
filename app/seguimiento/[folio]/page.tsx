@@ -1,19 +1,13 @@
 import { notFound } from 'next/navigation'
 import { Timeline } from '@/components/seguimiento/Timeline'
-
-async function fetchPostulacion(folio: string) {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL ?? 'http://localhost:3000'}/api/postulaciones/${folio}`, {
-    cache: 'no-store',
-  })
-  if (res.status === 404) return null
-  return res.json()
-}
+import { obtenerPorFolio } from '@/lib/services/applicationService'
 
 export default async function SeguimientoPage({ params }: { params: { folio: string } }) {
-  const data = await fetchPostulacion(params.folio)
-  if (!data) notFound()
-
-  const { postulacion } = data
+  // Server component: consulta el servicio directamente (sin self-fetch a una URL
+  // absoluta), para que funcione igual en local y en producción sin depender de una
+  // NEXT_PUBLIC_BASE_URL.
+  const postulacion = await obtenerPorFolio(params.folio)
+  if (!postulacion) notFound()
 
   return (
     <main className="min-h-screen bg-white p-6 max-w-2xl mx-auto">
@@ -23,16 +17,16 @@ export default async function SeguimientoPage({ params }: { params: { folio: str
         enListaEspera={postulacion.enListaEspera}
         posicionEspera={postulacion.posicionEspera ?? undefined}
         motivoRechazo={postulacion.motivoRechazo ?? undefined}
-        inicioFecha={postulacion.inicioFecha ?? undefined}
+        inicioFecha={postulacion.inicioFecha ? postulacion.inicioFecha.toISOString() : undefined}
         inicioHora={postulacion.inicioHora ?? undefined}
         inicioLugar={postulacion.inicioLugar ?? undefined}
       />
 
-      {postulacion.documentos?.length > 0 && (
+      {postulacion.documentos.length > 0 && (
         <section className="mt-8">
           <h2 className="font-serif text-lg text-caj-navy mb-2">Documentos</h2>
           <ul className="font-sans text-sm space-y-1">
-            {postulacion.documentos.map((d: { id: string; tipo: string }) => (
+            {postulacion.documentos.map((d) => (
               <li key={d.id}>
                 {d.tipo} —{' '}
                 <a
