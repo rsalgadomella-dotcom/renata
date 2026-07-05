@@ -4,6 +4,12 @@ import { loginSimulado, obtenerUsuario } from './authService'
 
 describe('authService', () => {
   beforeEach(async () => {
+    // Orden FK-seguro: limpiar dependientes antes de Usuario para no violar
+    // la llave foránea si otro archivo de test dejó postulantes. Nunca borra Consultorio.
+    await prisma.documento.deleteMany()
+    await prisma.postulacion.deleteMany()
+    await prisma.cupoConsultorio.deleteMany()
+    await prisma.postulante.deleteMany()
     await prisma.usuario.deleteMany()
   })
 
