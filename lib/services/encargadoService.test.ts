@@ -153,6 +153,45 @@ describe('encargadoService', () => {
     expect(updated.estado).toBe('PENDIENTE')
   })
 
+  it('does not touch decididoAt when updating observaciones only (no estado change)', async () => {
+    const { postulacion } = await seedPostulacion({})
+    expect(postulacion.decididoAt).toBeNull()
+    const updated = await actualizarPostulacion(postulacion.id, { observaciones: 'Revisar certificado' })
+    expect(updated.decididoAt).toBeNull()
+  })
+
+  it('does not clobber a concurrently-set decididoAt with a stale read (race regression)', async () => {
+    // Regression test for a check-then-act race: actualizarPostulacion used to read
+    // `existente.decididoAt` outside the update and fall back to that stale value
+    // whenever `estado` wasn't part of *this* call's payload. If two updates for the
+    // same postulación interleave — request A rejects (sets decididoAt) while request
+    // B (already past its own findUnique, which still saw decididoAt = null) saves
+    // just `observaciones` — B's update could silently overwrite the decididoAt that
+    // A just set, clobbering it back to null.
+    //
+    // We fire both requests truly concurrently (Promise.all). Whichever order Postgres
+    // interleaves them in, the end state must have both the estado change AND a non-null
+    // decididoAt — with the fix, the observaciones-only write never includes `decididoAt`
+    // in its payload, so it physically cannot clobber it, regardless of what it read.
+    const { postulacion } = await seedPostulacion({})
+    expect(postulacion.decididoAt).toBeNull()
+
+    const [resA, resB] = await Promise.all([
+      actualizarPostulacion(postulacion.id, {
+        estado: 'RECHAZADO',
+        motivoRechazo: 'Documentos incompletos',
+      }),
+      actualizarPostulacion(postulacion.id, { observaciones: 'Nota interna' }),
+    ])
+    void resA
+    void resB
+
+    const final = await prisma.postulacion.findUnique({ where: { id: postulacion.id } })
+    expect(final?.estado).toBe('RECHAZADO')
+    expect(final?.decididoAt).not.toBeNull()
+    expect(final?.observaciones).toBe('Nota interna')
+  })
+
   it('throws PostulacionNoEncontradaError for an unknown id', async () => {
     await expect(actualizarPostulacion('does-not-exist', { observaciones: 'x' })).rejects.toBeInstanceOf(
       PostulacionNoEncontradaError

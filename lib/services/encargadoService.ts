@@ -64,7 +64,7 @@ export async function actualizarPostulacion(id: string, cambios: CambiosPostulac
     where: { id },
     data: {
       ...cambios,
-      decididoAt: cambios.estado ? new Date() : existente.decididoAt,
+      ...(cambios.estado ? { decididoAt: new Date() } : {}),
     },
   })
 }
