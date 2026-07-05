@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { readSessionToken } from '@/lib/session'
+import { parseFechaSolo } from '@/lib/fecha'
 import {
   actualizarPostulacion,
   ValidacionEncargadoError,
@@ -19,7 +20,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     const postulacion = await actualizarPostulacion(params.id, {
       estado: body.estado,
       motivoRechazo: body.motivoRechazo,
-      inicioFecha: body.inicioFecha ? new Date(body.inicioFecha) : undefined,
+      inicioFecha: body.inicioFecha ? parseFechaSolo(body.inicioFecha) : undefined,
       inicioHora: body.inicioHora,
       inicioLugar: body.inicioLugar,
       observaciones: body.observaciones,
