@@ -7,26 +7,34 @@ describe('authService', () => {
     await prisma.usuario.deleteMany()
   })
 
-  it('creates a new Usuario on first login by rut', async () => {
-    const usuario = await loginSimulado({
-      rut: '10.000.000-1',
-      nombre: 'Ana Soto',
-      rol: 'POSTULANTE',
-    })
-    expect(usuario.rut).toBe('10.000.000-1')
+  it('crea un Usuario POSTULANTE en el primer ingreso, con el RUT normalizado', async () => {
+    const usuario = await loginSimulado({ rut: '12.345.678-5', nombre: 'Ana Soto' })
+    expect(usuario.rut).toBe('12345678-5')
     expect(usuario.rol).toBe('POSTULANTE')
   })
 
-  it('reuses the existing Usuario on a second login with the same rut', async () => {
-    const first = await loginSimulado({ rut: '10.000.000-1', nombre: 'Ana Soto', rol: 'POSTULANTE' })
-    const second = await loginSimulado({ rut: '10.000.000-1', nombre: 'Ana Soto', rol: 'POSTULANTE' })
-    expect(second.id).toBe(first.id)
-    const count = await prisma.usuario.count()
-    expect(count).toBe(1)
+  it('nunca crea un ENCARGADO vía login', async () => {
+    const usuario = await loginSimulado({ rut: '12.345.678-5', nombre: 'Ana Soto' })
+    expect(usuario.rol).toBe('POSTULANTE')
   })
 
-  it('returns null for an unknown usuarioId', async () => {
-    const usuario = await obtenerUsuario('does-not-exist')
-    expect(usuario).toBeNull()
+  it('conserva el rol de un ENCARGADO pre-registrado (seed) e ignora el nombre enviado', async () => {
+    await prisma.usuario.create({
+      data: { rut: '22222222-2', nombre: 'Encargado Real', rol: 'ENCARGADO' },
+    })
+    const usuario = await loginSimulado({ rut: '22.222.222-2', nombre: 'Nombre Ignorado' })
+    expect(usuario.rol).toBe('ENCARGADO')
+    expect(usuario.nombre).toBe('Encargado Real')
+  })
+
+  it('reutiliza el Usuario en un segundo ingreso con el mismo RUT (normalizado)', async () => {
+    const first = await loginSimulado({ rut: '12.345.678-5', nombre: 'Ana Soto' })
+    const second = await loginSimulado({ rut: '12345678-5', nombre: 'Ana Soto' })
+    expect(second.id).toBe(first.id)
+    expect(await prisma.usuario.count()).toBe(1)
+  })
+
+  it('devuelve null para un usuarioId desconocido', async () => {
+    expect(await obtenerUsuario('does-not-exist')).toBeNull()
   })
 })

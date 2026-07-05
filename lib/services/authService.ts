@@ -1,15 +1,16 @@
 import { prisma } from '@/lib/db/prisma'
-import type { Rol, Usuario } from '@prisma/client'
+import type { Usuario } from '@prisma/client'
+import { normalizarRut } from '@/lib/rut'
 
 export async function loginSimulado(input: {
   rut: string
   nombre: string
-  rol: Rol
 }): Promise<Usuario> {
-  return prisma.usuario.upsert({
-    where: { rut: input.rut },
-    update: {},
-    create: { rut: input.rut, nombre: input.nombre, rol: input.rol },
+  const rut = normalizarRut(input.rut)
+  const existente = await prisma.usuario.findUnique({ where: { rut } })
+  if (existente) return existente
+  return prisma.usuario.create({
+    data: { rut, nombre: input.nombre, rol: 'POSTULANTE' },
   })
 }
 
