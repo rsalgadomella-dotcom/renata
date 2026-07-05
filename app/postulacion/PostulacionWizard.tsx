@@ -29,6 +29,20 @@ export function PostulacionWizard() {
         consultorioId: consultorio.consultorioId,
         fecha: consultorio.fecha,
         cuposTotales: 5,
+        personales: {
+          apellido: personales.apellido,
+          fechaNacimiento: personales.fechaNacimiento,
+          domicilio: personales.domicilio,
+          comuna: personales.comuna,
+          telefono: personales.telefono,
+          email: personales.email,
+        },
+        academicos: {
+          universidad: academicos.universidad,
+          sede: academicos.sede,
+          situacionAcademica: academicos.situacionAcademica,
+          anioEgreso: academicos.anioEgreso,
+        },
         documentos: documentos.map((d) => ({
           tipo: d.tipo,
           urlArchivo: d.nombreArchivo,

@@ -11,18 +11,46 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'no autenticado' }, { status: 401 })
   }
 
-  const postulante = await prisma.postulante.findUnique({ where: { usuarioId: session.usuarioId } })
-  if (!postulante) {
-    return NextResponse.json({ error: 'faltan antecedentes de postulante' }, { status: 400 })
-  }
-
   const body = await req.json()
-  const { consultorioId, fecha, cuposTotales, documentos } = body as {
+  const { consultorioId, fecha, cuposTotales, documentos, personales, academicos } = body as {
     consultorioId: string
     fecha: string
     cuposTotales: number
     documentos: Array<{ tipo: string; urlArchivo: string; verificado: boolean; mensaje: string }>
+    personales: {
+      apellido: string
+      fechaNacimiento: string
+      domicilio: string
+      comuna: string
+      telefono: string
+      email: string
+    }
+    academicos: {
+      universidad: string
+      sede: string
+      situacionAcademica: string
+      anioEgreso: string
+    }
   }
+
+  const postulanteData = {
+    apellido: personales.apellido,
+    fechaNacimiento: new Date(personales.fechaNacimiento),
+    domicilio: personales.domicilio,
+    comuna: personales.comuna,
+    telefono: personales.telefono,
+    email: personales.email,
+    universidad: academicos.universidad,
+    sede: academicos.sede,
+    situacionAcademica: academicos.situacionAcademica,
+    anioEgreso: academicos.anioEgreso ? parseInt(academicos.anioEgreso, 10) : null,
+  }
+
+  const postulante = await prisma.postulante.upsert({
+    where: { usuarioId: session.usuarioId },
+    update: postulanteData,
+    create: { usuarioId: session.usuarioId, ...postulanteData },
+  })
 
   const cupo = await obtenerOCrearCupo(consultorioId, new Date(fecha), cuposTotales)
   const disponibilidad = await verificarDisponibilidad(cupo.id)
