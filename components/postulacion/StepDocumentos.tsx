@@ -10,6 +10,7 @@ export type DocumentoUI = {
   tipoMime: string
   verificado: boolean
   mensaje: string
+  file: File
 }
 
 const REQUERIDOS: { tipo: string; etiqueta: string }[] = [
@@ -52,6 +53,7 @@ export function StepDocumentos({
       tipoMime: file.type,
       verificado: resultado.verificado,
       mensaje: resultado.mensaje,
+      file,
     })
     setLocalValue(siguiente)
     onChange(siguiente)

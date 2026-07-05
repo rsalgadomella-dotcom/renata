@@ -18,7 +18,7 @@ export type PostulacionDetalle = {
     situacionAcademica: string
     usuario: { nombre: string }
   }
-  documentos: { tipo: string; verificado: boolean; mensaje: string }[]
+  documentos: { id: string; tipo: string; verificado: boolean; mensaje: string }[]
 }
 
 export function DrawerRevision({
@@ -63,8 +63,16 @@ export function DrawerRevision({
       <h3 className="font-sans font-semibold text-caj-navy mb-2">Documentos</h3>
       <ul className="mb-4">
         {postulacion.documentos.map((d) => (
-          <li key={d.tipo} className={d.verificado ? 'text-green-700' : 'text-red-600'}>
-            {d.tipo}: {d.mensaje}
+          <li key={d.id} className={d.verificado ? 'text-green-700' : 'text-red-600'}>
+            {d.tipo}: {d.mensaje}{' '}
+            <a
+              href={`/api/documentos/${d.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-caj-blue"
+            >
+              Ver
+            </a>
           </li>
         ))}
       </ul>

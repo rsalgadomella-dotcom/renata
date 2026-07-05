@@ -27,6 +27,27 @@ export default async function SeguimientoPage({ params }: { params: { folio: str
         inicioHora={postulacion.inicioHora ?? undefined}
         inicioLugar={postulacion.inicioLugar ?? undefined}
       />
+
+      {postulacion.documentos?.length > 0 && (
+        <section className="mt-8">
+          <h2 className="font-serif text-lg text-caj-navy mb-2">Documentos</h2>
+          <ul className="font-sans text-sm space-y-1">
+            {postulacion.documentos.map((d: { id: string; tipo: string }) => (
+              <li key={d.id}>
+                {d.tipo} —{' '}
+                <a
+                  href={`/api/documentos/${d.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline text-caj-blue"
+                >
+                  Ver
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   )
 }

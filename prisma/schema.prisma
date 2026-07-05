@@ -92,7 +92,10 @@ model Documento {
   postulacion   Postulacion @relation(fields: [postulacionId], references: [id])
   postulacionId String
   tipo          String
-  urlArchivo    String
+  nombreArchivo String
+  tipoMime      String
+  tamanioBytes  Int
+  contenido     Bytes
   verificado    Boolean
   mensaje       String
 }

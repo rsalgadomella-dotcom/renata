@@ -29,7 +29,7 @@ export async function listarPostulaciones(filtros: FiltrosPostulaciones) {
     include: {
       postulante: { include: { usuario: true } },
       cupo: { include: { consultorio: true } },
-      documentos: true,
+      documentos: { select: { id: true, tipo: true, verificado: true, mensaje: true } },
     },
     orderBy: { createdAt: 'desc' },
   })

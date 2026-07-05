@@ -4,6 +4,7 @@ import consultorios from './data/consultorios.json'
 const prisma = new PrismaClient()
 
 async function main() {
+  await prisma.documento.deleteMany()
   await prisma.postulacion.deleteMany()
   await prisma.cupoConsultorio.deleteMany()
   await prisma.consultorio.deleteMany()
