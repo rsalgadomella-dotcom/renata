@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/db/prisma'
+import { Prisma } from '@prisma/client'
 import { generarFolio } from './applicationService'
 import type { Consultorio, CupoConsultorio } from '@prisma/client'
 
@@ -27,22 +28,27 @@ export async function verificarDisponibilidad(
 }
 
 export async function unirseAListaEspera(cupoId: string, postulanteId?: string): Promise<{ posicion: number }> {
-  const enEspera = await prisma.postulacion.count({
-    where: { cupoId, enListaEspera: true },
-  })
-  const posicion = enEspera + 1
+  return prisma.$transaction(
+    async (tx) => {
+      const enEspera = await tx.postulacion.count({
+        where: { cupoId, enListaEspera: true },
+      })
+      const posicion = enEspera + 1
 
-  if (postulanteId) {
-    await prisma.postulacion.create({
-      data: {
-        folio: generarFolio(),
-        postulanteId,
-        cupoId,
-        enListaEspera: true,
-        posicionEspera: posicion,
-      },
-    })
-  }
+      if (postulanteId) {
+        await tx.postulacion.create({
+          data: {
+            folio: generarFolio(),
+            postulanteId,
+            cupoId,
+            enListaEspera: true,
+            posicionEspera: posicion,
+          },
+        })
+      }
 
-  return { posicion }
+      return { posicion }
+    },
+    { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
+  )
 }
