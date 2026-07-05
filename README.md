@@ -30,6 +30,19 @@ npm run dev
 
 Abre [http://localhost:3000](http://localhost:3000) para ver la aplicación.
 
+## Credenciales de demostración
+
+El login es una ClaveÚnica **simulada**: se ingresa con RUT + nombre (sin
+contraseña). El rol lo decide el servidor según la lista fija del seed
+(`prisma/seed.ts`), no el usuario.
+
+- **Encargado:** RUT `22.222.222-2` (cualquier nombre) → abre el panel del encargado.
+- **Postulante:** cualquier RUT chileno válido distinto (ej. `11.111.111-1`, o el tuyo)
+  → se crea/ingresa como postulante.
+
+Para agregar más encargados, añade su RUT a la lista `encargados` en `prisma/seed.ts`
+y vuelve a ejecutar `npx prisma db seed`.
+
 ## Tests
 
 ```bash
