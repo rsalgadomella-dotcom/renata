@@ -24,6 +24,7 @@ export function TablaPostulaciones({
           <th className="py-2">Folio</th>
           <th className="py-2">Postulante</th>
           <th className="py-2">Consultorio</th>
+          <th className="py-2">Fecha</th>
           <th className="py-2">Estado</th>
         </tr>
       </thead>
@@ -37,6 +38,7 @@ export function TablaPostulaciones({
             <td className="py-2">{p.folio}</td>
             <td className="py-2">{p.postulante.usuario.nombre} {p.postulante.apellido}</td>
             <td className="py-2">{p.cupo.consultorio.nombre}</td>
+            <td className="py-2">{p.cupo.fecha}</td>
             <td className="py-2">{p.estado}</td>
           </tr>
         ))}
