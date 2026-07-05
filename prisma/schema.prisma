@@ -72,6 +72,7 @@ model Postulacion {
   enListaEspera Boolean           @default(false)
   posicionEspera Int?
   motivoRechazo String?
+  observaciones String?
   documentos    Documento[]
   createdAt     DateTime          @default(now())
   decididoAt    DateTime?
