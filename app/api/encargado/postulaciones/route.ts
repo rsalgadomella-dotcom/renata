@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
   const postulaciones = await listarPostulaciones({
     region: searchParams.get('region') ?? undefined,
     consultorioId: searchParams.get('consultorioId') ?? undefined,
-    estado: (searchParams.get('estado') as EstadoPostulacion | null) ?? undefined,
+    estado: (searchParams.get('estado') || undefined) as EstadoPostulacion | undefined,
     q: searchParams.get('q') ?? undefined,
   })
   return NextResponse.json({ postulaciones })
