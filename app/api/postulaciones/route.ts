@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { readSessionToken } from '@/lib/session'
 import { prisma } from '@/lib/db/prisma'
 import { obtenerOCrearCupo, verificarDisponibilidad, unirseAListaEspera } from '@/lib/services/consultorioService'
-import { crearPostulacion, DoublePostulationError, CupoAgotadoError } from '@/lib/services/applicationService'
+import { crearPostulacion, DoublePostulationError, CupoAgotadoError, type DocumentoInput } from '@/lib/services/applicationService'
+import { verificarFormato } from '@/lib/verificacionDocumento'
 
 export async function POST(req: NextRequest) {
   const token = req.cookies.get('caj_session')?.value
@@ -11,26 +12,42 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'no autenticado' }, { status: 401 })
   }
 
-  const body = await req.json()
-  const { consultorioId, fecha, cuposTotales, documentos, personales, academicos } = body as {
+  const form = await req.formData()
+  const payloadRaw = form.get('payload')
+  if (typeof payloadRaw !== 'string') {
+    return NextResponse.json({ error: 'payload requerido' }, { status: 400 })
+  }
+  const { consultorioId, fecha, cuposTotales, personales, academicos, documentos: documentosMeta } = JSON.parse(payloadRaw) as {
     consultorioId: string
     fecha: string
     cuposTotales: number
-    documentos: Array<{ tipo: string; urlArchivo: string; verificado: boolean; mensaje: string }>
-    personales: {
-      apellido: string
-      fechaNacimiento: string
-      domicilio: string
-      comuna: string
-      telefono: string
-      email: string
+    personales: { apellido: string; fechaNacimiento: string; domicilio: string; comuna: string; telefono: string; email: string }
+    academicos: { universidad: string; sede: string; situacionAcademica: string; anioEgreso: string }
+    documentos: { tipo: string }[]
+  }
+
+  const documentos: DocumentoInput[] = []
+  for (const meta of documentosMeta) {
+    // No usar `instanceof File`: en jsdom (tests) el File global difiere del File que
+    // devuelve req.formData() (undici), y el instanceof falla entre realms. Un valor de
+    // FormData es string o file-like; descartamos string/null y tratamos el resto como archivo.
+    const archivo = form.get(`archivo:${meta.tipo}`)
+    if (!archivo || typeof archivo === 'string') {
+      return NextResponse.json({ error: `Falta el archivo para ${meta.tipo}` }, { status: 400 })
     }
-    academicos: {
-      universidad: string
-      sede: string
-      situacionAcademica: string
-      anioEgreso: string
+    const verif = verificarFormato({ nombreArchivo: archivo.name, tamanioBytes: archivo.size, tipoMime: archivo.type })
+    if (!verif.verificado) {
+      return NextResponse.json({ error: `${meta.tipo}: ${verif.mensaje}` }, { status: 400 })
     }
+    documentos.push({
+      tipo: meta.tipo,
+      nombreArchivo: archivo.name,
+      tipoMime: archivo.type,
+      tamanioBytes: archivo.size,
+      contenido: new Uint8Array(await archivo.arrayBuffer()),
+      verificado: true,
+      mensaje: verif.mensaje,
+    })
   }
 
   const postulanteData = {
@@ -55,14 +72,8 @@ export async function POST(req: NextRequest) {
   const cupo = await obtenerOCrearCupo(consultorioId, new Date(fecha), cuposTotales)
   const disponibilidad = await verificarDisponibilidad(cupo.id)
 
-  // unirseAListaEspera(cupoId, postulanteId) atomically computes the waitlist position and
-  // creates the Postulacion record (with enListaEspera/posicionEspera already set) inside a
-  // single Serializable transaction — calling crearPostulacion separately and patching
-  // enListaEspera afterward, as in the original brief, would reintroduce the race the
-  // transaction is meant to prevent, since the two writes would happen outside a shared
-  // transaction.
   async function unirseAListaEsperaYResponder() {
-    const { posicion } = await unirseAListaEspera(cupo.id, postulante.id)
+    const { posicion } = await unirseAListaEspera(cupo.id, postulante.id, documentos)
     const postulacion = await prisma.postulacion.findFirstOrThrow({
       where: { cupoId: cupo.id, postulanteId: postulante.id, posicionEspera: posicion },
       orderBy: { createdAt: 'desc' },
@@ -73,24 +84,15 @@ export async function POST(req: NextRequest) {
   try {
     if (disponibilidad.disponible) {
       try {
-        const postulacion = await crearPostulacion({
-          postulanteId: postulante.id,
-          cupoId: cupo.id,
-          documentos,
-        })
+        const postulacion = await crearPostulacion({ postulanteId: postulante.id, cupoId: cupo.id, documentos })
         return NextResponse.json({ postulacion, enListaEspera: false })
       } catch (err) {
         if (err instanceof CupoAgotadoError) {
-          // The cupo filled up between our initial verificarDisponibilidad check and the
-          // transactional re-check inside crearPostulacion (TOCTOU race with a concurrent
-          // request). Fall back to the same waitlist path used when disponibilidad was
-          // already false.
           return await unirseAListaEsperaYResponder()
         }
         throw err
       }
     }
-
     return await unirseAListaEsperaYResponder()
   } catch (err) {
     if (err instanceof DoublePostulationError) {
