@@ -21,12 +21,17 @@ async function main() {
     await prisma.consultorio.create({ data: c })
   }
 
+  // Postulante de demostración (rol POSTULANTE por defecto).
   await prisma.usuario.create({
     data: { rut: '11111111-1', nombre: 'Postulante de Prueba', rol: 'POSTULANTE' },
   })
-  await prisma.usuario.create({
-    data: { rut: '22222222-2', nombre: 'Encargado de Prueba', rol: 'ENCARGADO' },
-  })
+
+  // Whitelist de encargados: SOLO estos RUTs obtienen rol ENCARGADO. El login
+  // nunca crea encargados; deriva el rol de estas filas pre-registradas.
+  const encargados = [{ rut: '22222222-2', nombre: 'Encargado de Prueba' }]
+  for (const e of encargados) {
+    await prisma.usuario.create({ data: { rut: e.rut, nombre: e.nombre, rol: 'ENCARGADO' } })
+  }
 
   console.log(`Sembrados ${consultorios.length} consultorios.`)
 }
