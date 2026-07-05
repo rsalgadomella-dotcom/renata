@@ -49,6 +49,38 @@ y vuelve a ejecutar `npx prisma db seed`.
 npm test
 ```
 
+## Publicar en producción (Vercel + Neon)
+
+La app es Next.js estándar y guarda todo (incluidos los documentos) en Postgres, así que
+se puede desplegar en **Vercel** con una base **Neon** gratis.
+
+1. **Subir el código a GitHub** (crear un repo y hacer push de esta rama/`main`).
+2. **Base de datos:** crear un proyecto gratis en [neon.tech](https://neon.tech) y copiar
+   su cadena de conexión (usar la variante *pooled* si se ofrece).
+3. **Importar en Vercel:** en [vercel.com](https://vercel.com) → *Add New → Project* →
+   importar el repo de GitHub.
+4. **Variables de entorno en Vercel** (Project → Settings → Environment Variables):
+   - `DATABASE_URL` = la cadena de Neon.
+   - `SESSION_SECRET` = un texto largo aleatorio (p. ej. `openssl rand -base64 32`).
+5. **Deploy.** Vercel corre `npm install` (que ejecuta `prisma generate` vía `postinstall`)
+   y `next build`.
+6. **Preparar la base una sola vez** (desde tu máquina, apuntando a Neon):
+
+   ```bash
+   DATABASE_URL="<cadena-de-neon>" npx prisma migrate deploy
+   DATABASE_URL="<cadena-de-neon>" npx prisma db seed
+   ```
+
+### Advertencias importantes
+
+- **Login simulado:** en una URL pública, cualquiera que use un RUT de encargado
+  (por defecto `22.222.222-2`) entra al panel y ve datos y documentos de los postulantes.
+  Para una demo está bien, pero cambia el/los RUT de encargado en `prisma/seed.ts` por
+  valores no obvios y no difundas la URL abiertamente.
+- Usa un `SESSION_SECRET` fuerte y distinto al de desarrollo.
+- Los documentos se guardan como bytes en Postgres; con muchos/pesados archivos conviene
+  migrar a almacenamiento de objetos (S3/Supabase), fuera del alcance actual.
+
 ## Documentación adicional
 
 Los documentos de diseño y planificación completos se encuentran en `docs/`.
