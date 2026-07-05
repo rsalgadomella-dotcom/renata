@@ -49,21 +49,21 @@ export function StepDatosPersonales({
     <div className="font-sans space-y-3">
       <h2 className="font-serif text-xl text-caj-navy">Datos personales</h2>
       <label htmlFor="nombre">Nombre</label>
-      <input id="nombre" value={value.nombre} onChange={(e) => set('nombre', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="nombre" value={localValue.nombre} onChange={(e) => set('nombre', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="apellido">Apellido</label>
-      <input id="apellido" value={value.apellido} onChange={(e) => set('apellido', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="apellido" value={localValue.apellido} onChange={(e) => set('apellido', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="rut">RUT</label>
-      <input id="rut" value={value.rut} onChange={(e) => set('rut', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="rut" value={localValue.rut} onChange={(e) => set('rut', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="fechaNacimiento">Fecha de nacimiento</label>
-      <input id="fechaNacimiento" type="date" value={value.fechaNacimiento} onChange={(e) => set('fechaNacimiento', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="fechaNacimiento" type="date" value={localValue.fechaNacimiento} onChange={(e) => set('fechaNacimiento', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="domicilio">Domicilio</label>
-      <input id="domicilio" value={value.domicilio} onChange={(e) => set('domicilio', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="domicilio" value={localValue.domicilio} onChange={(e) => set('domicilio', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="comuna">Comuna</label>
-      <input id="comuna" value={value.comuna} onChange={(e) => set('comuna', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="comuna" value={localValue.comuna} onChange={(e) => set('comuna', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="telefono">Teléfono</label>
-      <input id="telefono" value={value.telefono} onChange={(e) => set('telefono', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="telefono" value={localValue.telefono} onChange={(e) => set('telefono', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="email">Email</label>
-      <input id="email" value={value.email} onChange={(e) => set('email', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="email" value={localValue.email} onChange={(e) => set('email', e.target.value)} className="w-full border rounded px-3 py-2" />
       {error && <p className="text-red-600 text-sm">{error}</p>}
       <button onClick={submit} className="bg-caj-blue text-white rounded px-4 py-2">Siguiente</button>
     </div>

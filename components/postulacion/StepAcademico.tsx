@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export type DatosAcademicos = {
   universidad: string
@@ -21,13 +21,20 @@ export function StepAcademico({
   onBack: () => void
 }) {
   const [error, setError] = useState<string | null>(null)
+  const [localValue, setLocalValue] = useState<DatosAcademicos>(value)
+
+  useEffect(() => {
+    setLocalValue(value)
+  }, [value])
 
   function set<K extends keyof DatosAcademicos>(key: K, v: DatosAcademicos[K]) {
-    onChange({ ...value, [key]: v })
+    const newValue = { ...localValue, [key]: v }
+    setLocalValue(newValue)
+    onChange(newValue)
   }
 
   function submit() {
-    if (!value.universidad || !value.sede) {
+    if (!localValue.universidad || !localValue.sede) {
       setError('Completa los campos requeridos.')
       return
     }
@@ -39,13 +46,13 @@ export function StepAcademico({
     <div className="font-sans space-y-3">
       <h2 className="font-serif text-xl text-caj-navy">Antecedentes académicos</h2>
       <label htmlFor="universidad">Universidad</label>
-      <input id="universidad" value={value.universidad} onChange={(e) => set('universidad', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="universidad" value={localValue.universidad} onChange={(e) => set('universidad', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="sede">Sede</label>
-      <input id="sede" value={value.sede} onChange={(e) => set('sede', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="sede" value={localValue.sede} onChange={(e) => set('sede', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="situacionAcademica">Situación académica</label>
       <select
         id="situacionAcademica"
-        value={value.situacionAcademica}
+        value={localValue.situacionAcademica}
         onChange={(e) => set('situacionAcademica', e.target.value as DatosAcademicos['situacionAcademica'])}
         className="w-full border rounded px-3 py-2"
       >
@@ -53,7 +60,7 @@ export function StepAcademico({
         <option value="LICENCIADO">Licenciado</option>
       </select>
       <label htmlFor="anioEgreso">Año de egreso</label>
-      <input id="anioEgreso" value={value.anioEgreso} onChange={(e) => set('anioEgreso', e.target.value)} className="w-full border rounded px-3 py-2" />
+      <input id="anioEgreso" value={localValue.anioEgreso} onChange={(e) => set('anioEgreso', e.target.value)} className="w-full border rounded px-3 py-2" />
       {error && <p className="text-red-600 text-sm">{error}</p>}
       <div className="flex gap-3">
         <button onClick={onBack} className="border border-caj-navy text-caj-navy rounded px-4 py-2">Atrás</button>
