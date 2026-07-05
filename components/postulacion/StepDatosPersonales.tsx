@@ -3,9 +3,7 @@
 import { useState, useEffect } from 'react'
 
 export type DatosPersonales = {
-  nombre: string
   apellido: string
-  rut: string
   fechaNacimiento: string
   domicilio: string
   comuna: string
@@ -36,7 +34,7 @@ export function StepDatosPersonales({
   }
 
   function submit() {
-    const required: (keyof DatosPersonales)[] = ['nombre', 'apellido', 'rut', 'email']
+    const required: (keyof DatosPersonales)[] = ['apellido', 'email']
     if (required.some((k) => !localValue[k])) {
       setError('Completa los campos requeridos.')
       return
@@ -48,12 +46,8 @@ export function StepDatosPersonales({
   return (
     <div className="font-sans space-y-3">
       <h2 className="font-serif text-xl text-caj-navy">Datos personales</h2>
-      <label htmlFor="nombre">Nombre</label>
-      <input id="nombre" value={localValue.nombre} onChange={(e) => set('nombre', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="apellido">Apellido</label>
       <input id="apellido" value={localValue.apellido} onChange={(e) => set('apellido', e.target.value)} className="w-full border rounded px-3 py-2" />
-      <label htmlFor="rut">RUT</label>
-      <input id="rut" value={localValue.rut} onChange={(e) => set('rut', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="fechaNacimiento">Fecha de nacimiento</label>
       <input id="fechaNacimiento" type="date" value={localValue.fechaNacimiento} onChange={(e) => set('fechaNacimiento', e.target.value)} className="w-full border rounded px-3 py-2" />
       <label htmlFor="domicilio">Domicilio</label>

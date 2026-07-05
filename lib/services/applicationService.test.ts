@@ -5,6 +5,7 @@ import {
   crearPostulacion,
   obtenerPorFolio,
   DoublePostulationError,
+  CupoAgotadoError,
 } from './applicationService'
 
 const consultorioIdsCreados: string[] = []
@@ -107,5 +108,39 @@ describe('applicationService', () => {
 
   it('returns null for an unknown folio', async () => {
     expect(await obtenerPorFolio('CAJB-2026-000000')).toBeNull()
+  })
+
+  it('increments cuposOcupados atomically when creating a postulación', async () => {
+    const { postulante, cupo } = await seedPostulanteConCupo()
+    expect(cupo.cuposOcupados).toBe(0)
+    await crearPostulacion({
+      postulanteId: postulante.id,
+      cupoId: cupo.id,
+      documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'x.pdf', verificado: true, mensaje: 'ok' }],
+    })
+    const cupoActualizado = await prisma.cupoConsultorio.findUniqueOrThrow({ where: { id: cupo.id } })
+    expect(cupoActualizado.cuposOcupados).toBe(1)
+  })
+
+  it('throws CupoAgotadoError when cuposOcupados already equals cuposTotales', async () => {
+    const { postulante, cupo } = await seedPostulanteConCupo()
+    // Simulate the cupo having just filled up (e.g. a concurrent request won the race) by
+    // setting cuposOcupados to cuposTotales directly, using real Postgres rows.
+    await prisma.cupoConsultorio.update({
+      where: { id: cupo.id },
+      data: { cuposOcupados: cupo.cuposTotales },
+    })
+
+    await expect(
+      crearPostulacion({
+        postulanteId: postulante.id,
+        cupoId: cupo.id,
+        documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'x.pdf', verificado: true, mensaje: 'ok' }],
+      })
+    ).rejects.toBeInstanceOf(CupoAgotadoError)
+
+    // No postulación should have been created as a side effect of the rejected attempt.
+    const count = await prisma.postulacion.count({ where: { postulanteId: postulante.id } })
+    expect(count).toBe(0)
   })
 })

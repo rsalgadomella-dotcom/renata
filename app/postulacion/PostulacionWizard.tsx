@@ -11,7 +11,7 @@ export function PostulacionWizard() {
   const router = useRouter()
   const [paso, setPaso] = useState(1)
   const [personales, setPersonales] = useState<DatosPersonales>({
-    nombre: '', apellido: '', rut: '', fechaNacimiento: '', domicilio: '', comuna: '', telefono: '', email: '',
+    apellido: '', fechaNacimiento: '', domicilio: '', comuna: '', telefono: '', email: '',
   })
   const [academicos, setAcademicos] = useState<DatosAcademicos>({
     universidad: '', sede: '', situacionAcademica: 'EGRESADO', anioEgreso: '',
@@ -28,6 +28,10 @@ export function PostulacionWizard() {
       body: JSON.stringify({
         consultorioId: consultorio.consultorioId,
         fecha: consultorio.fecha,
+        // Placeholder/simulated capacity per the Fase 1 design spec: there is no real cupo
+        // capacity data yet, so this hardcoded value seeds CupoConsultorio.cuposTotales on the
+        // first request for a given consultorio/date (see obtenerOCrearCupo). Fase 2's
+        // encargado admin panel is expected to take real ownership of cupo capacity instead.
         cuposTotales: 5,
         personales: {
           apellido: personales.apellido,

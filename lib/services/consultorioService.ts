@@ -7,6 +7,11 @@ export async function listarPorRegion(region: string): Promise<Consultorio[]> {
   return prisma.consultorio.findMany({ where: { region }, orderBy: { nombre: 'asc' } })
 }
 
+// NOTE (Fase 1 → Fase 2 handoff): `cuposTotales` here is placeholder/simulated capacity data,
+// per the Fase 1 design spec — CupoConsultorio has no real capacity source yet, so whatever
+// value the FIRST request for a given consultorio/date sends is what "wins" and becomes the
+// row's capacity (client-controlled). Fase 2's encargado admin panel is expected to take real
+// ownership of cupo capacity management instead of leaving it implicitly client-set.
 export async function obtenerOCrearCupo(
   consultorioId: string,
   fecha: Date,
