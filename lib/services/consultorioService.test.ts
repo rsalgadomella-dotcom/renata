@@ -6,6 +6,7 @@ import {
   verificarDisponibilidad,
   unirseAListaEspera,
 } from './consultorioService'
+import { crearPostulacion, DoublePostulationError } from './applicationService'
 
 describe('consultorioService', () => {
   let testPostulanteId: string
@@ -127,5 +128,40 @@ describe('consultorioService', () => {
     const segundo = await unirseAListaEspera(cupo.id, postulante2.id)
     expect(primero.posicion).toBe(1)
     expect(segundo.posicion).toBe(2)
+  })
+
+  it('rejects joining a waitlist when the postulante already has an active postulación on a different cupo', async () => {
+    // Consultorio/cupo #1: this is where the postulante gets a real, immediate (disponible) postulación.
+    const consultorioConCupo = await prisma.consultorio.create({
+      data: { nombre: 'CAJ Con Cupo', region: 'Biobío', comuna: 'Concepción', direccion: 'x', horario: 'x', contacto: 'x' },
+    })
+    // Consultorio/cupo #2: a different cupo with no availability, so the only path in is the waitlist.
+    const consultorioSinCupo = await prisma.consultorio.create({
+      data: { nombre: 'CAJ Sin Cupo', region: 'Biobío', comuna: 'Concepción', direccion: 'x', horario: 'x', contacto: 'x' },
+    })
+    consultorioIdsCreados.push(consultorioConCupo.id, consultorioSinCupo.id)
+
+    const cupoConCupo = await obtenerOCrearCupo(consultorioConCupo.id, new Date('2026-09-02'), 1)
+    const cupoSinCupo = await obtenerOCrearCupo(consultorioSinCupo.id, new Date('2026-09-03'), 0)
+
+    // testPostulanteId already has an active PENDIENTE postulación via crearPostulacion.
+    await crearPostulacion({
+      postulanteId: testPostulanteId,
+      cupoId: cupoConCupo.id,
+      documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'x.pdf', verificado: true, mensaje: 'ok' }],
+    })
+
+    // Attempting to join the waitlist for a different cupo must be rejected: a postulante
+    // may never hold two active postulaciones simultaneously, whether via the disponible
+    // path, the waitlist path, or one of each.
+    await expect(unirseAListaEspera(cupoSinCupo.id, testPostulanteId)).rejects.toBeInstanceOf(
+      DoublePostulationError
+    )
+
+    // And no waitlist row should have been created as a side effect of the rejected attempt.
+    const enEspera = await prisma.postulacion.count({
+      where: { cupoId: cupoSinCupo.id, postulanteId: testPostulanteId, enListaEspera: true },
+    })
+    expect(enEspera).toBe(0)
   })
 })

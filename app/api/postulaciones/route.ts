@@ -41,14 +41,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ postulacion, enListaEspera: false })
     }
 
-    // unirseAListaEspera does not check for an existing active postulación itself
-    // (that guard lives in crearPostulacion), so it is replicated here to keep the
-    // double-postulación rule in effect on the waitlist path too.
-    const activa = await prisma.postulacion.findFirst({
-      where: { postulanteId: postulante.id, estado: { in: ['PENDIENTE', 'ACEPTADO'] } },
-    })
-    if (activa) throw new DoublePostulationError()
-
     // unirseAListaEspera(cupoId, postulanteId) atomically computes the waitlist
     // position and creates the Postulacion record (with enListaEspera/posicionEspera
     // already set) inside a single Serializable transaction — calling crearPostulacion

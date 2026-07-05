@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db/prisma'
 import { Prisma } from '@prisma/client'
-import { generarFolio } from './applicationService'
+import { generarFolio, DoublePostulationError } from './applicationService'
 import type { Consultorio, CupoConsultorio } from '@prisma/client'
 
 export async function listarPorRegion(region: string): Promise<Consultorio[]> {
@@ -30,6 +30,16 @@ export async function verificarDisponibilidad(
 export async function unirseAListaEspera(cupoId: string, postulanteId?: string): Promise<{ posicion: number }> {
   return prisma.$transaction(
     async (tx) => {
+      if (postulanteId) {
+        const activa = await tx.postulacion.findFirst({
+          where: {
+            postulanteId,
+            estado: { in: ['PENDIENTE', 'ACEPTADO'] },
+          },
+        })
+        if (activa) throw new DoublePostulationError()
+      }
+
       const enEspera = await tx.postulacion.count({
         where: { cupoId, enListaEspera: true },
       })
