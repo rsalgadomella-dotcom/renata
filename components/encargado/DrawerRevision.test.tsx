@@ -12,7 +12,7 @@ const postulacion = {
     email: 'ana@example.com', universidad: 'UDD', sede: 'Concepción',
     situacionAcademica: 'EGRESADO', usuario: { nombre: 'Ana' },
   },
-  documentos: [{ tipo: 'CEDULA', verificado: true, mensaje: 'Verificación asistida de formato aprobada.' }],
+  documentos: [{ id: 'doc1', tipo: 'CEDULA', verificado: true, mensaje: 'Verificación asistida de formato aprobada.' }],
 }
 
 describe('DrawerRevision', () => {
@@ -24,6 +24,7 @@ describe('DrawerRevision', () => {
     render(<DrawerRevision postulacion={postulacion} onClose={() => {}} onActualizado={() => {}} />)
     expect(screen.getByText(/Ana Soto/)).toBeInTheDocument()
     expect(screen.getByText(/CEDULA/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /ver/i })).toHaveAttribute('href', '/api/documentos/doc1')
   })
 
   it('calls onClose when the close button is clicked', () => {

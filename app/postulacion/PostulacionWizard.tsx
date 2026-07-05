@@ -22,10 +22,10 @@ export function PostulacionWizard() {
 
   async function enviar() {
     setErrorEnvio(null)
-    const res = await fetch('/api/postulaciones', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+    const form = new FormData()
+    form.append(
+      'payload',
+      JSON.stringify({
         consultorioId: consultorio.consultorioId,
         fecha: consultorio.fecha,
         // Placeholder/simulated capacity per the Fase 1 design spec: there is no real cupo
@@ -47,14 +47,12 @@ export function PostulacionWizard() {
           situacionAcademica: academicos.situacionAcademica,
           anioEgreso: academicos.anioEgreso,
         },
-        documentos: documentos.map((d) => ({
-          tipo: d.tipo,
-          urlArchivo: d.nombreArchivo,
-          verificado: d.verificado,
-          mensaje: d.mensaje,
-        })),
+        documentos: documentos.map((d) => ({ tipo: d.tipo })),
       }),
-    })
+    )
+    for (const d of documentos) form.append(`archivo:${d.tipo}`, d.file, d.nombreArchivo)
+
+    const res = await fetch('/api/postulaciones', { method: 'POST', body: form })
     if (!res.ok) {
       const data = await res.json()
       setErrorEnvio(data.error ?? 'No se pudo enviar la postulación.')
