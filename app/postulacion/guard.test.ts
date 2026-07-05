@@ -4,18 +4,31 @@ import { createSessionToken } from '@/lib/session'
 import { resolvePostulacionAccess } from './guard'
 
 describe('resolvePostulacionAccess', () => {
+  const consultorioIdsCreados: string[] = []
+
   beforeEach(async () => {
     await prisma.postulacion.deleteMany()
     await prisma.cupoConsultorio.deleteMany()
-    await prisma.consultorio.deleteMany()
     await prisma.postulante.deleteMany()
     await prisma.usuario.deleteMany()
   })
 
   afterEach(async () => {
+    if (consultorioIdsCreados.length > 0) {
+      const cupoIds = (
+        await prisma.cupoConsultorio.findMany({
+          where: { consultorioId: { in: consultorioIdsCreados } },
+          select: { id: true },
+        })
+      ).map((c) => c.id)
+      await prisma.documento.deleteMany({ where: { postulacion: { cupoId: { in: cupoIds } } } })
+      await prisma.postulacion.deleteMany({ where: { cupoId: { in: cupoIds } } })
+      await prisma.cupoConsultorio.deleteMany({ where: { consultorioId: { in: consultorioIdsCreados } } })
+      await prisma.consultorio.deleteMany({ where: { id: { in: consultorioIdsCreados } } })
+      consultorioIdsCreados.length = 0
+    }
     await prisma.postulacion.deleteMany()
     await prisma.cupoConsultorio.deleteMany()
-    await prisma.consultorio.deleteMany()
     await prisma.postulante.deleteMany()
     await prisma.usuario.deleteMany()
   })
@@ -53,6 +66,7 @@ describe('resolvePostulacionAccess', () => {
     const consultorio = await prisma.consultorio.create({
       data: { nombre: 'x', region: 'Biobío', comuna: 'x', direccion: 'x', horario: 'x', contacto: 'x' },
     })
+    consultorioIdsCreados.push(consultorio.id)
     const cupo = await prisma.cupoConsultorio.create({
       data: { consultorioId: consultorio.id, fecha: new Date('2026-08-01'), cuposTotales: 1 },
     })
