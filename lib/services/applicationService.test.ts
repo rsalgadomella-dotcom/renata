@@ -10,6 +10,16 @@ import {
 
 const consultorioIdsCreados: string[] = []
 
+const docInput = () => ({
+  tipo: 'SOLICITUD_PRACTICA',
+  nombreArchivo: 'x.pdf',
+  tipoMime: 'application/pdf',
+  tamanioBytes: 3,
+  contenido: new Uint8Array([1, 2, 3]),
+  verificado: true,
+  mensaje: 'ok',
+})
+
 async function seedPostulanteConCupo() {
   const usuario = await prisma.usuario.create({
     data: { rut: `rut-${Date.now()}-${Math.random()}`, nombre: 'Test', rol: 'POSTULANTE' },
@@ -81,7 +91,7 @@ describe('applicationService', () => {
     const postulacion = await crearPostulacion({
       postulanteId: postulante.id,
       cupoId: cupo.id,
-      documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'x.pdf', verificado: true, mensaje: 'ok' }],
+      documentos: [docInput()],
     })
     expect(postulacion.estado).toBe('PENDIENTE')
     expect(postulacion.folio).toMatch(/^CAJB-/)
@@ -95,13 +105,13 @@ describe('applicationService', () => {
     await crearPostulacion({
       postulanteId: postulante.id,
       cupoId: cupo.id,
-      documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'x.pdf', verificado: true, mensaje: 'ok' }],
+      documentos: [docInput()],
     })
     await expect(
       crearPostulacion({
         postulanteId: postulante.id,
         cupoId: cupo.id,
-        documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'y.pdf', verificado: true, mensaje: 'ok' }],
+        documentos: [docInput()],
       })
     ).rejects.toBeInstanceOf(DoublePostulationError)
   })
@@ -116,7 +126,7 @@ describe('applicationService', () => {
     await crearPostulacion({
       postulanteId: postulante.id,
       cupoId: cupo.id,
-      documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'x.pdf', verificado: true, mensaje: 'ok' }],
+      documentos: [docInput()],
     })
     const cupoActualizado = await prisma.cupoConsultorio.findUniqueOrThrow({ where: { id: cupo.id } })
     expect(cupoActualizado.cuposOcupados).toBe(1)
@@ -135,12 +145,21 @@ describe('applicationService', () => {
       crearPostulacion({
         postulanteId: postulante.id,
         cupoId: cupo.id,
-        documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'x.pdf', verificado: true, mensaje: 'ok' }],
+        documentos: [docInput()],
       })
     ).rejects.toBeInstanceOf(CupoAgotadoError)
 
     // No postulación should have been created as a side effect of the rejected attempt.
     const count = await prisma.postulacion.count({ where: { postulanteId: postulante.id } })
     expect(count).toBe(0)
+  })
+
+  it('persiste el contenido real del documento', async () => {
+    const { postulante, cupo } = await seedPostulanteConCupo()
+    await crearPostulacion({ postulanteId: postulante.id, cupoId: cupo.id, documentos: [docInput()] })
+    const doc = await prisma.documento.findFirstOrThrow({ where: { postulacion: { postulanteId: postulante.id } } })
+    expect(doc.tipoMime).toBe('application/pdf')
+    expect(doc.tamanioBytes).toBe(3)
+    expect(Buffer.from(doc.contenido).toString('hex')).toBe('010203')
   })
 })

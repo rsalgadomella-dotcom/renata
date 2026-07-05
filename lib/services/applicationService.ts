@@ -24,10 +24,20 @@ export function generarFolio(): string {
   return `CAJB-${year}-${suffix}`
 }
 
+export type DocumentoInput = {
+  tipo: string
+  nombreArchivo: string
+  tipoMime: string
+  tamanioBytes: number
+  contenido: Uint8Array
+  verificado: boolean
+  mensaje: string
+}
+
 type CrearPostulacionInput = {
   postulanteId: string
   cupoId: string
-  documentos: Array<{ tipo: string; urlArchivo: string; verificado: boolean; mensaje: string }>
+  documentos: DocumentoInput[]
 }
 
 const MAX_FOLIO_ATTEMPTS = 5
@@ -86,7 +96,7 @@ export async function crearPostulacion(input: CrearPostulacionInput): Promise<Po
 
 export async function obtenerPorFolio(folio: string): Promise<
   | (Postulacion & {
-      documentos: { tipo: string; verificado: boolean; mensaje: string }[]
+      documentos: { id: string; tipo: string; verificado: boolean; mensaje: string }[]
       cupo: { fecha: Date; consultorio: { nombre: string; region: string; direccion: string } }
     })
   | null
@@ -94,7 +104,7 @@ export async function obtenerPorFolio(folio: string): Promise<
   return prisma.postulacion.findUnique({
     where: { folio },
     include: {
-      documentos: true,
+      documentos: { select: { id: true, tipo: true, verificado: true, mensaje: true } },
       cupo: { include: { consultorio: true } },
     },
   })

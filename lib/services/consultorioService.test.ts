@@ -148,7 +148,9 @@ describe('consultorioService', () => {
     await crearPostulacion({
       postulanteId: testPostulanteId,
       cupoId: cupoConCupo.id,
-      documentos: [{ tipo: 'SOLICITUD_PRACTICA', urlArchivo: 'x.pdf', verificado: true, mensaje: 'ok' }],
+      documentos: [
+        { tipo: 'SOLICITUD_PRACTICA', nombreArchivo: 'x.pdf', tipoMime: 'application/pdf', tamanioBytes: 3, contenido: new Uint8Array([1, 2, 3]), verificado: true, mensaje: 'ok' },
+      ],
     })
 
     // Attempting to join the waitlist for a different cupo must be rejected: a postulante
